@@ -7399,7 +7399,15 @@
         const out = sumTipe(rows, ["pengeluaran"]);
         const inn = sumTipe(rows, ["pemasukan", "pemasukan_tetap"]);
         const avg = out / Math.max(lewat, 1);
-        const est = avg * dim;
+        // sisa uang semua kantong belanja (Celengan tidak dihitung)
+        const sisaKantong = Object.keys(BUDGET_GROUPS)
+          .filter((g) => !["t", "c", "h", "e"].includes(g))
+          .map((g) => {
+            const ws = walletStatsForGroup(rows, g);
+            return { g, sisa: ws.bank + ws.cash };
+          })
+          .filter((x) => x.sisa);
+        const sisaSaldo = sisaKantong.reduce((s, x) => s + x.sisa, 0);
         const w = perHari(rows),
           wMax = Math.max(...w, 1);
         const prevRows = rowsForMonth(prevYmOf(cm));
@@ -7414,8 +7422,15 @@
           ["pemasukan", "pemasukan_tetap"].includes(r.tipe),
         );
         const laporan = `<div class="daily-card"><div class="card-h">Rapor bulan ini</div>
-          <div style="display:flex;flex-wrap:wrap">${box("Pengeluaran", fmt(out), "var(--coral)", "bxOut")}${box("Pemasukan", fmt(inn), "var(--mint-700)", "bxIn")}${box("Rata-rata / hari", fmt(avg))}${box("Estimasi akhir bulan", fmt(est))}</div>
-          <div class="bx-panel" id="bxOut">${bxRows(keluar)}</div><div class="bx-panel" id="bxIn">${bxRows(masuk)}</div>
+          <div style="display:flex;flex-wrap:wrap">${box("Pengeluaran", fmt(out), "var(--coral)", "bxOut")}${box("Pemasukan", fmt(inn), "var(--mint-700)", "bxIn")}${box("Rata-rata / hari", fmt(avg))}${box("Saldo tersisa", fmt(sisaSaldo), "var(--mint-700)", "bxSisa")}</div>
+          <div class="bx-panel" id="bxSisa">${
+            sisaKantong
+              .map(
+                (x) =>
+                  `<div class="bx-line"><span>${BUDGET_GROUPS[x.g].icon} ${BUDGET_GROUPS[x.g].label}</span><b>${fmt(x.sisa)}</b></div>`,
+              )
+              .join("") || bxRows([])
+          }</div><div class="bx-panel" id="bxOut">${bxRows(keluar)}</div><div class="bx-panel" id="bxIn">${bxRows(masuk)}</div>
           <div class="note-x">Hari tertinggi bulan ini: <b>${t1 < 0 ? "-" : NAMA[t1] + " " + fmt(w[t1])}</b><br>Bulan lalu: <b>${t0 < 0 ? "-" : NAMA[t0] + " " + fmt(pw[t0])}</b></div></div>`;
         const hari = `<div class="daily-card"><div class="eyebrow-x">Hari apa paling tinggi?</div>
           <div style="display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px">${w.map((v, i) => `<button class="bx bx-col" aria-expanded="false" onclick="bx(this,'bxH${i}')"><span>${v ? ringkas(v) : 0}</span><i style="display:block;margin:3px 0;min-height:4px;border-radius:5px 5px 0 0;background:${v ? "var(--mint-700)" : "var(--line)"};height:${(v / wMax) * 100}%"></i>${NAMA[i]}</button>`).join("")}</div>${NAMA.map((n, i) => `<div class="bx-panel" id="bxH${i}"><div class="bx-head"><span>${n}</span><b>${fmt(w[i])}</b></div>${bxRows(keluar.filter((r) => (new Date(r.tanggal + "T00:00:00").getDay() + 6) % 7 === i))}</div>`).join("")}</div>`;
