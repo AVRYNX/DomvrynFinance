@@ -7,10 +7,10 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
     />
     <title>Dompetin — Catatan Keuangan</title>
-    <meta name="theme-color" content="#6d5dfc" />
+    <meta name="theme-color" content="#f4f1ea" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <!-- Firebase SDK (compat build, jalan langsung dari browser, tanpa server) -->
@@ -19,29 +19,29 @@
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
     <style>
       :root {
-        --mint-900: #2f2748;
-        --mint-700: #6d5dfc;
-        --mint-500: #8b7cf6;
-        --mint-400: #a78bfa;
-        --mint-200: #ddd6fe;
-        --mint-100: #f1edff;
-        --mint-50: #fbf8f3;
+        --mint-900: #22332e;
+        --mint-700: #2f6b5e;
+        --mint-500: #47897a;
+        --mint-400: #7fb0a1;
+        --mint-200: #cbe0d8;
+        --mint-100: #e4efea;
+        --mint-50: #f4f1ea;
 
-        --coral: #ff7a8a;
-        --coral-soft: #ffe4ea;
-        --gold: #f4b860;
-        --gold-soft: #fff1d6;
-        --sky: #67b7dc;
-        --sky-soft: #e2f3fb;
+        --coral: #c9695a;
+        --coral-soft: #f7e4de;
+        --gold: #d3a15f;
+        --gold-soft: #f6ecda;
+        --sky: #6f98ac;
+        --sky-soft: #e4efea;
 
-        --ink: #272238;
-        --ink-2: #6f6780;
-        --ink-3: #aaa2b8;
+        --ink: #22332e;
+        --ink-2: #6b7a74;
+        --ink-3: #8d9994;
         --white: #ffffff;
-        --line: rgba(39, 34, 56, 0.09);
+        --line: rgba(34, 51, 46, 0.09);
 
-        --shadow-soft: 0 18px 42px rgba(47, 39, 72, 0.18);
-        --shadow-card: 0 5px 18px rgba(47, 39, 72, 0.07);
+        --shadow-soft: 0 18px 42px rgba(34, 51, 46, 0.18);
+        --shadow-card: 0 5px 18px rgba(34, 51, 46, 0.07);
         --r-lg: 24px;
         --r-md: 18px;
         --r-sm: 12px;
@@ -330,12 +330,12 @@
         background: var(--mint-50);
       }
       .wallet-box.bank {
-        background: linear-gradient(135deg, #f1edff, #fff);
-        border-color: #ddd6fe;
+        background: linear-gradient(135deg, #e4efea, #fff);
+        border-color: #cbe0d8;
       }
       .wallet-box.cash {
-        background: linear-gradient(135deg, #fff1d6, #fff);
-        border-color: #ffe1ad;
+        background: linear-gradient(135deg, #f6ecda, #fff);
+        border-color: #ecd3a8;
       }
       .wallet-label {
         font-size: 0.6rem;
@@ -371,10 +371,10 @@
         background: linear-gradient(90deg, var(--mint-700), var(--mint-400));
       }
       .prog-fill.w {
-        background: linear-gradient(90deg, var(--gold), #ffd58a);
+        background: linear-gradient(90deg, var(--gold), #ecd3a8);
       }
       .prog-fill.o {
-        background: linear-gradient(90deg, var(--coral), #ff9c9b);
+        background: linear-gradient(90deg, var(--coral), #de9080);
         animation: pulse 1.1s infinite;
       }
       .prog-over {
@@ -382,7 +382,7 @@
         right: -2px;
         top: 0;
         height: 100%;
-        background: linear-gradient(90deg, var(--coral), #ff9c9b);
+        background: linear-gradient(90deg, var(--coral), #de9080);
         border-radius: 0 99px 99px 0;
         border-left: 2px solid #fff;
         animation: pulse 1.1s infinite;
@@ -428,8 +428,8 @@
       .budget-card:hover,
       .budget-card.open {
         transform: translateY(-1px);
-        border-color: rgba(109, 93, 252, 0.28);
-        box-shadow: 0 10px 24px rgba(47, 39, 72, 0.1);
+        border-color: rgba(47, 107, 94, 0.28);
+        box-shadow: 0 10px 24px rgba(34, 51, 46, 0.1);
       }
       .tap-hint {
         display: inline-flex;
@@ -701,27 +701,27 @@
       }
       .cel-box:hover {
         transform: translateY(-1px);
-        box-shadow: 0 10px 22px rgba(47, 39, 72, 0.08);
+        box-shadow: 0 10px 22px rgba(34, 51, 46, 0.08);
       }
       .cel-box.t {
         background: linear-gradient(135deg, var(--mint-100), #fff);
         border-color: var(--mint-200);
       }
       .cel-box.w {
-        background: linear-gradient(135deg, #fff0f6, #fff);
-        border-color: #ffd1e3;
+        background: linear-gradient(135deg, #f7e4de, #fff);
+        border-color: #f7e4de;
       }
       .cel-box.c {
         background: linear-gradient(135deg, var(--gold-soft), #fff);
-        border-color: #ffe1ad;
+        border-color: #ecd3a8;
       }
       .cel-box.h {
-        background: linear-gradient(135deg, #f0ecfc, #fff);
-        border-color: #ded3f7;
+        background: linear-gradient(135deg, #fffdf8, #fff);
+        border-color: #f7e4de;
       }
       .cel-box.e {
-        background: linear-gradient(135deg, #fff8e6, #fff);
-        border-color: #ffe7a8;
+        background: linear-gradient(135deg, #f6ecda, #fff);
+        border-color: #ecd3a8;
       }
       .cel-icon {
         font-size: 1.6rem;
@@ -747,16 +747,16 @@
         color: var(--mint-700);
       }
       .cel-box.w .cel-val {
-        color: #d66ba0;
+        color: #a96f86;
       }
       .cel-box.c .cel-val {
-        color: #c98a1c;
+        color: #d3a15f;
       }
       .cel-box.h .cel-val {
-        color: #7b5fc4;
+        color: #7d76a8;
       }
       .cel-box.e .cel-val {
-        color: #b7791f;
+        color: #8f6326;
       }
 
       .toggle-btn {
@@ -845,26 +845,26 @@
       }
       .badge.pengeluaran {
         background: var(--coral-soft);
-        color: #d6403e;
+        color: #c9695a;
       }
       .badge.pemasukan_tetap {
         background: var(--sky-soft);
-        color: #2c79b5;
+        color: #2f6b5e;
       }
       .badge.saldo_bulan_lalu {
         background: var(--gold-soft);
-        color: #c98a1c;
+        color: #d3a15f;
       }
       .badge.transfer_saldo {
-        background: #eef2ff;
+        background: #e4efea;
         color: #6656d9;
       }
       .badge.pengeluaran_celengan {
-        background: #fdeedd;
-        color: #b7791f;
+        background: #f6ecda;
+        color: #8f6326;
       }
       .badge.transfer_celengan {
-        background: #eaf7f0;
+        background: #e4efea;
         color: #2f9e63;
       }
       .amount {
@@ -881,7 +881,7 @@
         color: var(--sky);
       }
       .amount.carry {
-        color: #c98a1c;
+        color: #d3a15f;
       }
       .btn-del {
         background: transparent;
@@ -973,7 +973,7 @@
       .more-btn.danger {
         border-color: var(--coral-soft);
         color: var(--coral);
-        background: #fff5f5;
+        background: #f7e4de;
       }
       .more-btn.danger:hover {
         background: var(--coral-soft);
@@ -1008,7 +1008,7 @@
         max-width: 400px;
         background: #fff;
         border-radius: 24px;
-        box-shadow: 0 10px 28px rgba(15, 70, 62, 0.18);
+        box-shadow: 0 10px 28px rgba(34, 51, 46, 0.18);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1062,7 +1062,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 20px rgba(14, 138, 120, 0.4);
+        box-shadow: 0 8px 20px rgba(47, 107, 94, 0.4);
         transition: transform 0.15s;
       }
       .fab:hover {
@@ -1076,7 +1076,7 @@
       .modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(11, 40, 35, 0.45);
+        background: rgba(22, 38, 33, 0.45);
         display: none;
         align-items: flex-end;
         justify-content: center;
@@ -1163,7 +1163,7 @@
       .field input:focus,
       .field select:focus {
         border-color: var(--mint-500);
-        box-shadow: 0 0 0 3px rgba(23, 184, 157, 0.14);
+        box-shadow: 0 0 0 3px rgba(47, 107, 94, 0.14);
       }
       .type-toggle {
         display: flex;
@@ -1191,22 +1191,22 @@
       .type-opt.sel-sbl {
         border-color: var(--sky);
         background: var(--sky-soft);
-        color: #2c79b5;
+        color: #2f6b5e;
       }
       .type-opt.sel-dl {
         border-color: var(--ok);
         background: var(--ok-soft);
-        color: #1f8a57;
+        color: #2f6b5e;
       }
       .type-opt.sel-out {
         border-color: var(--coral);
         background: var(--coral-soft);
-        color: #d6403e;
+        color: #c9695a;
       }
       .type-opt.sel-transfer {
         border-color: var(--gold);
         background: var(--gold-soft);
-        color: #b7791f;
+        color: #8f6326;
       }
       .transfer-route {
         display: grid;
@@ -1217,14 +1217,14 @@
 
       .transfer-route-box {
         background: var(--gold-soft);
-        border: 1px solid #ffe1ad;
+        border: 1px solid #ecd3a8;
         border-radius: var(--r-sm);
         padding: 10px 12px;
       }
 
       .transfer-route-title {
         font-size: 0.62rem;
-        color: #a66b13;
+        color: #8f6326;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.6px;
@@ -1240,11 +1240,11 @@
 
       .hint-sbl {
         background: var(--sky-soft);
-        border: 1px solid #bfe0f5;
+        border: 1px solid #6f98ac;
         border-radius: var(--r-sm);
         padding: 10px 12px;
         font-size: 0.68rem;
-        color: #2c79b5;
+        color: #2f6b5e;
         margin-bottom: 14px;
       }
       .btn-submit {
@@ -1257,7 +1257,7 @@
         font-weight: 700;
         font-size: 0.92rem;
         cursor: pointer;
-        box-shadow: 0 8px 18px rgba(14, 138, 120, 0.28);
+        box-shadow: 0 8px 18px rgba(47, 107, 94, 0.28);
       }
       .btn-submit:active {
         transform: scale(0.98);
@@ -1290,7 +1290,7 @@
       .btn-auth-daftar {
         background: var(--coral);
         color: #fff;
-        box-shadow: 0 4px 12px rgba(255, 122, 138, 0.45);
+        box-shadow: 0 4px 12px rgba(201, 105, 90, 0.45);
       }
       .btn-auth-daftar:hover {
         filter: brightness(1.06);
@@ -1298,7 +1298,7 @@
       .auth-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(11, 40, 35, 0.55);
+        background: rgba(22, 38, 33, 0.55);
         display: none;
         align-items: center;
         justify-content: center;
@@ -1408,14 +1408,14 @@
         cursor: pointer;
       }
       .btn-auth-submit.ready.daftar {
-        background: linear-gradient(135deg, var(--coral), #ff5f74);
+        background: linear-gradient(135deg, var(--coral), #c9695a);
         color: #fff;
-        box-shadow: 0 8px 18px rgba(255, 122, 138, 0.32);
+        box-shadow: 0 8px 18px rgba(201, 105, 90, 0.32);
       }
       .btn-auth-submit.ready.masuk {
         background: linear-gradient(135deg, var(--mint-500), var(--mint-700));
         color: #fff;
-        box-shadow: 0 8px 18px rgba(14, 138, 120, 0.28);
+        box-shadow: 0 8px 18px rgba(47, 107, 94, 0.28);
       }
       .auth-forgot {
         text-align: center;
@@ -1505,7 +1505,7 @@
         transform: translate(-50%, 0);
       }
       .toast.err {
-        background: #c0413f;
+        background: #c9695a;
       }
 
       /* ---------- Loading overlay ---------- */
@@ -1547,7 +1547,7 @@
             rgba(255, 255, 255, 0.22),
             transparent 28%
           ),
-          linear-gradient(135deg, #392f5a 0%, #6d5dfc 58%, #f4b860 135%);
+          linear-gradient(135deg, #392f5a 0%, #2f6b5e 58%, #d3a15f 135%);
       }
       .hero {
         background:
@@ -1556,19 +1556,19 @@
             rgba(255, 255, 255, 0.28),
             transparent 32%
           ),
-          linear-gradient(135deg, #6d5dfc 0%, #8b7cf6 58%, #ff8fab 125%);
-        box-shadow: 0 18px 44px rgba(109, 93, 252, 0.24);
+          linear-gradient(135deg, #2f6b5e 0%, #47897a 58%, #de9080 125%);
+        box-shadow: 0 18px 44px rgba(47, 107, 94, 0.24);
       }
       .hero::after {
         background: rgba(255, 255, 255, 0.12);
       }
       .fab,
       .btn-submit {
-        background: linear-gradient(135deg, #ff8fab, #8b7cf6);
-        box-shadow: 0 10px 22px rgba(139, 124, 246, 0.32);
+        background: linear-gradient(135deg, #de9080, #47897a);
+        box-shadow: 0 10px 22px rgba(71, 137, 122, 0.32);
       }
       .bottom-nav {
-        box-shadow: 0 14px 34px rgba(47, 39, 72, 0.16);
+        box-shadow: 0 14px 34px rgba(34, 51, 46, 0.16);
       }
       .card,
       .budget-card,
@@ -1580,39 +1580,39 @@
       .prog-track,
       .ratio-track,
       .spend-bar-bg {
-        background: #eee9ff;
+        background: #fffdf8;
       }
       .prog-fill.n {
-        background: linear-gradient(90deg, #6d5dfc, #a78bfa);
+        background: linear-gradient(90deg, #2f6b5e, #7fb0a1);
       }
       .prog-fill.w {
-        background: linear-gradient(90deg, #f4b860, #ffd98f);
+        background: linear-gradient(90deg, #d3a15f, #ecd3a8);
       }
       .prog-fill.o,
       .prog-over {
-        background: linear-gradient(90deg, #ff7a8a, #ffb3bf);
+        background: linear-gradient(90deg, #c9695a, #de9080);
       }
       .nav-btn.active {
-        color: #6d5dfc;
-        background: #f1edff;
+        color: #2f6b5e;
+        background: #e4efea;
       }
       .more-btn {
-        background: #f1edff;
-        border-color: #ddd6fe;
-        color: #6d5dfc;
+        background: #e4efea;
+        border-color: #cbe0d8;
+        color: #2f6b5e;
       }
       .more-btn:hover {
-        background: #e9e2ff;
+        background: #f7e4de;
       }
       .type-opt.sel-in {
-        border-color: #8b7cf6;
-        background: #f1edff;
-        color: #6d5dfc;
+        border-color: #47897a;
+        background: #e4efea;
+        color: #2f6b5e;
       }
       .field input:focus,
       .field select:focus {
-        border-color: #8b7cf6;
-        box-shadow: 0 0 0 3px rgba(139, 124, 246, 0.14);
+        border-color: #47897a;
+        box-shadow: 0 0 0 3px rgba(71, 137, 122, 0.14);
       }
 
       /* ---------- Responsive desktop / laptop layout ---------- */
@@ -1623,15 +1623,15 @@
           background:
             radial-gradient(
               circle at 12% 10%,
-              rgba(167, 139, 250, 0.22),
+              rgba(71, 137, 122, 0.22),
               transparent 28%
             ),
             radial-gradient(
               circle at 88% 90%,
-              rgba(255, 122, 138, 0.16),
+              rgba(201, 105, 90, 0.16),
               transparent 30%
             ),
-            #eeeaff;
+            #fffdf8;
         }
 
         body {
@@ -1646,7 +1646,7 @@
           height: calc(100vh - 44px);
           border-radius: 28px;
           overflow: hidden;
-          box-shadow: 0 24px 70px rgba(47, 39, 72, 0.18);
+          box-shadow: 0 24px 70px rgba(34, 51, 46, 0.18);
         }
 
         .topbar {
@@ -1882,8 +1882,8 @@
 
       /* ---------- Target Pengeluaran Harian ---------- */
       :root {
-        --ok: #3fb67a;
-        --ok-soft: #dcf5e8;
+        --ok: #4f9674;
+        --ok-soft: #e4efea;
       }
       .daily-card {
         margin-top: 14px;
@@ -1900,12 +1900,12 @@
           border-color 0.3s;
       }
       .daily-card.safe {
-        background: linear-gradient(135deg, var(--ok-soft), #f4fcf7);
-        border-color: rgba(63, 182, 122, 0.45);
+        background: linear-gradient(135deg, var(--ok-soft), #fffdf8);
+        border-color: rgba(79, 150, 116, 0.45);
       }
       .daily-card.over {
-        background: linear-gradient(135deg, var(--coral-soft), #fff5f7);
-        border-color: rgba(255, 122, 138, 0.6);
+        background: linear-gradient(135deg, var(--coral-soft), #f7e4de);
+        border-color: rgba(201, 105, 90, 0.6);
       }
       .daily-top {
         display: flex;
@@ -1927,7 +1927,7 @@
       }
       .daily-mini {
         border: none;
-        background: rgba(39, 34, 56, 0.07);
+        background: rgba(34, 51, 46, 0.07);
         color: var(--ink-2);
         font-size: 0.68rem;
         font-weight: 700;
@@ -1954,7 +1954,7 @@
         justify-content: center;
         font-size: 3rem;
         overflow: hidden;
-        box-shadow: 0 4px 14px rgba(47, 39, 72, 0.1);
+        box-shadow: 0 4px 14px rgba(34, 51, 46, 0.1);
       }
       .daily-pic img {
         width: 100%;
@@ -1995,10 +1995,10 @@
         word-break: break-word;
       }
       .daily-card.safe .daily-title {
-        color: #1f8a57;
+        color: #2f6b5e;
       }
       .daily-card.over .daily-title {
-        color: #d6334a;
+        color: #c9695a;
       }
       .daily-msg {
         font-size: 0.78rem;
@@ -2010,7 +2010,7 @@
       .daily-bar {
         height: 9px;
         border-radius: 99px;
-        background: rgba(39, 34, 56, 0.09);
+        background: rgba(34, 51, 46, 0.09);
         margin-top: 14px;
         overflow: hidden;
       }
@@ -2128,12 +2128,12 @@
         margin-bottom: 14px;
       }
       .tgt-block.t-over {
-        background: #fff5f7;
-        border-color: rgba(255, 122, 138, 0.45);
+        background: #f7e4de;
+        border-color: rgba(201, 105, 90, 0.45);
       }
       .tgt-block.t-safe {
-        background: #f3fcf7;
-        border-color: rgba(63, 182, 122, 0.4);
+        background: #fffdf8;
+        border-color: rgba(79, 150, 116, 0.4);
       }
       .tgt-block h4 {
         font-size: 0.8rem;
@@ -2180,7 +2180,7 @@
         cursor: pointer;
       }
       .tgt-btn.ghost {
-        background: rgba(39, 34, 56, 0.06);
+        background: rgba(34, 51, 46, 0.06);
         color: var(--ink-2);
       }
       .tgt-hint {
@@ -2255,7 +2255,7 @@
       .tgt-period .del {
         border: none;
         background: var(--coral-soft);
-        color: #d6334a;
+        color: #c9695a;
         font-weight: 800;
         border-radius: 10px;
         height: 34px;
@@ -2280,6 +2280,268 @@
         cursor: pointer;
         margin-top: 4px;
       }
+
+      /* ===== TEMA BARU: krem-sage + teal, serif & mono (hanya tampilan) ===== */
+      :root {
+        --card-bg: #fffdf8;
+        --ac-soft: #cbe0d8;
+      }
+      html,
+      body {
+        background: #f4f1ea;
+      }
+      body {
+        font-family: "DM Mono", monospace;
+      }
+      .app-shell {
+        background: #f4f1ea;
+        box-shadow: none;
+      }
+      .topbar {
+        background: #f4f1ea;
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        padding: 18px 20px;
+      }
+      .brand-mark {
+        background: var(--card-bg);
+        border: 2px solid var(--ink);
+        border-radius: 7px;
+      }
+      .brand-text,
+      .hero-val,
+      .budget-name,
+      .section-title,
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif !important;
+        font-weight: 700;
+      }
+      .brand-text {
+        font-size: 1.4rem;
+        color: var(--ink);
+      }
+      .brand-tag {
+        color: var(--ink-2);
+      }
+      .month-pill select {
+        background-color: var(--card-bg);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        font-family: "DM Mono", monospace;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0L5 6L10 0Z' fill='%2322332e'/></svg>");
+      }
+      .btn-icon {
+        background: var(--ac-soft);
+        border: 1.5px solid var(--mint-700);
+        color: var(--mint-900);
+      }
+      .btn-icon:hover {
+        background: var(--mint-200);
+      }
+      .hero {
+        background: var(--card-bg) !important;
+        color: var(--ink) !important;
+        border: 1.5px solid #8d9994;
+        border-radius: 26px;
+        box-shadow: none;
+        text-align: center;
+      }
+      .hero * {
+        color: inherit;
+      }
+      .hero-val {
+        font-size: 2.6rem;
+      }
+      .budget-card,
+      .daily-card,
+      .card {
+        background: var(--card-bg);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        box-shadow: none;
+      }
+      .section-title {
+        font-style: italic;
+        font-size: 1.25rem;
+      }
+      .bottom-nav {
+        background: #f4f1ea;
+        border-top: 1px solid var(--line);
+        box-shadow: none;
+      }
+      .nav-btn {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+      }
+      .nav-btn.active {
+        color: var(--ink);
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font-family: "DM Mono", monospace;
+      }
+
+      .eyebrow-x {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+      }
+      .card-h {
+        font:
+          700 1.45rem "Fraunces",
+          serif;
+        margin-bottom: 4px;
+      }
+      .note-x {
+        font-size: 0.78rem;
+        color: var(--ink-2);
+        line-height: 1.7;
+        margin-top: 6px;
+      }
+      #screen-home .hero {
+        display: none;
+      }
+      #optDL,
+      #hintDL {
+        display: none !important;
+      }
+      #celenganTbody td:nth-child(4),
+      #celTableWrap thead th:nth-child(4) {
+        display: none;
+      }
+      .mnav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+      }
+      .mnav-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fffdf8;
+        color: var(--ink);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .mnav-btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      #mLabel {
+        background: #fffdf8;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font:
+          500 0.8rem "DM Mono",
+          monospace;
+        color: var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .brand-text {
+        font-size: 1.15rem !important;
+      }
+      #monthPickerWrap {
+        display: none !important;
+      }
+
+      /* ===== Penyelarasan: login, tombol, dan modal ===== */
+      .btn-auth-masuk {
+        background: var(--card-bg);
+        color: var(--mint-700);
+        border: 1.5px solid var(--mint-700);
+      }
+      .btn-auth-masuk:hover {
+        background: var(--mint-100);
+      }
+      .btn-auth-daftar,
+      .btn-auth-daftar:hover {
+        background: var(--mint-700);
+        color: #fff;
+        border: 1.5px solid var(--mint-700);
+        box-shadow: none;
+      }
+      .auth-card {
+        background: var(--card-bg);
+        border: 1.5px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+      .auth-title {
+        font-family: "Fraunces", serif;
+        font-size: 1.45rem;
+      }
+      .auth-link {
+        color: var(--mint-700);
+      }
+      .auth-card input {
+        background: #fff;
+      }
+      .btn-google {
+        border-radius: 14px;
+      }
+      .btn-auth-submit {
+        border-radius: 14px;
+      }
+      .btn-auth-submit.ready.daftar,
+      .btn-auth-submit.ready.masuk,
+      .btn-submit:not([style]),
+      .tgt-save {
+        background: var(--mint-700);
+        color: #fff;
+        box-shadow: none;
+      }
+      .daily-title {
+        font-family: "Fraunces", serif;
+      }
+      .loading-txt {
+        font-family: "Fraunces", serif;
+      }
+      .fab,
+      .nav-fab,
+      .btn-add,
+      #btnPakaiCelengan {
+        background: var(--mint-700) !important;
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(34, 51, 46, 0.22) !important;
+      }
+      .cel-grid {
+        margin-bottom: 14px;
+      }
+      .topbar {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 6px;
+      }
+      .brand-mark {
+        display: none;
+      }
+      .brand-text {
+        font-size: 1.05rem !important;
+      }
+      .mnav-btn {
+        width: 30px;
+        height: 30px;
+      }
+      #mLabel {
+        padding: 8px 10px;
+      }
+      .modal-sheet,
+      .modal-box,
+      .sheet {
+        background: var(--card-bg) !important;
+      }
     </style>
   </head>
   <body>
@@ -2297,9 +2559,28 @@
             <div class="brand-text">DOMVRYN</div>
           </div>
         </div>
-        <div class="month-pill" id="monthPickerWrap">
+        <div class="month-pill" id="monthPickerWrap" style="display: none">
           <select id="yearPicker" onchange="onYearChange()"></select>
           <select id="monthPicker" onchange="onMonthChange()"></select>
+        </div>
+        <div class="mnav" id="monthNav">
+          <button
+            class="mnav-btn"
+            id="mPrev"
+            onclick="stepMonth(-1)"
+            aria-label="Bulan sebelumnya"
+          >
+            ‹
+          </button>
+          <button id="mLabel" onclick="openMonthSheet()">—</button>
+          <button
+            class="mnav-btn"
+            id="mNext"
+            onclick="stepMonth(1)"
+            aria-label="Bulan berikutnya"
+          >
+            ›
+          </button>
         </div>
         <div class="topbar-auth" id="topbarAuthArea" style="display: none">
           <button
@@ -2339,7 +2620,6 @@
 
           <div class="daily-card" id="dailyCard"></div>
 
-          <div class="section-title">Alokasi Anggaran</div>
           <div id="budgetCards"></div>
         </section>
 
@@ -2371,7 +2651,7 @@
                 style="
                   position: absolute;
                   display: none;
-                  background: rgba(21, 48, 44, 0.92);
+                  background: rgba(34, 51, 46, 0.92);
                   color: #fff;
                   font-family: &quot;DM Mono&quot;, monospace;
                   font-size: 0.66rem;
@@ -2406,7 +2686,7 @@
                 style="
                   position: absolute;
                   display: none;
-                  background: rgba(39, 34, 56, 0.94);
+                  background: rgba(34, 51, 46, 0.94);
                   color: #fff;
                   font-family: &quot;DM Mono&quot;, monospace;
                   font-size: 0.6rem;
@@ -2430,8 +2710,8 @@
                 margin-top: 6px;
               "
             >
-              <span>🟣 Aman</span>
-              <span>🌸 Lebih dari batas</span>
+              <span>🟢 Aman</span>
+              <span>🔴 Lebih dari batas</span>
               <span>🟡 Batas harian</span>
             </div>
             <div
@@ -2462,7 +2742,7 @@
                 style="
                   position: absolute;
                   display: none;
-                  background: rgba(21, 48, 44, 0.92);
+                  background: rgba(34, 51, 46, 0.92);
                   color: #fff;
                   font-family: &quot;DM Mono&quot;, monospace;
                   font-size: 0.62rem;
@@ -2484,19 +2764,8 @@
                 margin-top: 6px;
               "
             >
-              <span>💜 Pemasukan</span>
-              <span>🌸 Pengeluaran</span>
-            </div>
-            <div
-              style="
-                font-size: 0.62rem;
-                color: var(--ink-3);
-                text-align: center;
-                margin-top: 2px;
-              "
-            >
-              👆 Sentuh/hover titik untuk lihat rincian bulan itu · ketuk untuk
-              menyematkan rinciannya (tidak mengubah bulan di bagian lain)
+              <span>💰 Pemasukan</span>
+              <span>💸 Pengeluaran</span>
             </div>
           </div>
 
@@ -2513,7 +2782,7 @@
             </div>
             <div id="spendList"></div>
             <div class="empty" id="spendEmpty" style="display: none">
-              <span class="empty-emoji">🌸</span>Belum ada pengeluaran bulan
+              <span class="empty-emoji">🌿</span>Belum ada pengeluaran bulan
               ini.
             </div>
           </div>
@@ -2522,13 +2791,6 @@
         <!-- PIGGY -->
         <section class="screen" id="screen-piggy">
           <div class="section-title">Akumulasi Seluruh Bulan</div>
-          <p
-            style="font-size: 0.7rem; color: var(--ink-3); margin: -4px 0 14px"
-          >
-            Saldo terkini yang beneran masih ada, dari seluruh bulan yang sudah
-            tercatat. Ini bukan bagian dari alokasi anggaran bulan berjalan —
-            kalau mau dipakai, pakai tombol di bawah ini.
-          </p>
           <div class="cel-grid" id="celenganGrid"></div>
 
           <button
@@ -2563,7 +2825,7 @@
                 <tbody id="celenganTbody"></tbody>
               </table>
               <div class="empty" id="celenganEmpty" style="display: none">
-                Belum ada data bulan yang tercatat 🌸
+                Belum ada data bulan yang tercatat 🌿
               </div>
             </div>
           </div>
@@ -2659,14 +2921,14 @@
                 id="optIn"
                 onclick="setTipe('pemasukan')"
               >
-                💜 Pemasukan
+                💰 Pemasukan
               </div>
               <div
                 class="type-opt"
                 id="optOut"
                 onclick="setTipe('pengeluaran')"
               >
-                🌸 Pengeluaran
+                💸 Pengeluaran
               </div>
               <div
                 class="type-opt"
@@ -2691,30 +2953,12 @@
             style="
               display: none;
               background: var(--gold-soft);
-              border-color: #ffe1ad;
-              color: #a66b13;
+              border-color: #ecd3a8;
+              color: #8f6326;
             "
-          >
-            🔄 <b>Pindah Saldo</b> dapat memindahkan uang antar lokasi Bank/Cash
-            <b>dalam budget yang sama maupun antar budget</b>. Perpindahan ini
-            <b>bukan pengeluaran</b>, jadi tidak masuk ke laporan pengeluaran.
-          </div>
+          ></div>
 
-          <div
-            class="hint-sbl"
-            id="hintDL"
-            style="
-              display: none;
-              background: #dcf5e8;
-              border-color: #9edbbb;
-              color: #1f8a57;
-            "
-          >
-            🌤️ <b>Pengeluaran Daily Life</b> memakai uang dari kantong
-            <b>Daily Life Budget</b> saja, tidak mengurangi bujet Makan,
-            Transportasi, Jajan, dll. Kategori Tabungan, Dana Darurat, Dana
-            Insidental dan Investasi tidak dipakai di sini.
-          </div>
+          <div id="hintDL" style="display: none"></div>
 
           <div class="field" id="fieldScanStruk" style="display: none">
             <button
@@ -2722,25 +2966,14 @@
               class="btn-submit"
               style="
                 background: var(--gold-soft);
-                color: #a66b13;
+                color: #8f6326;
                 box-shadow: none;
-                border: 1px dashed #f4b860;
+                border: 1px dashed #d3a15f;
               "
               onclick="openScanModal()"
             >
               📷 Scan Struk Belanja
             </button>
-            <div
-              style="
-                font-size: 0.62rem;
-                color: var(--ink-3);
-                line-height: 1.45;
-                margin-top: 4px;
-              "
-            >
-              Foto/upload struk belanja, item & harga otomatis terbaca — nggak
-              perlu input satu-satu.
-            </div>
           </div>
 
           <div class="field" id="fieldKat">
@@ -2767,12 +3000,6 @@
               id="fAlokasiPemasukan"
               onchange="syncIncomeAllocationUI()"
             ></select>
-            <div
-              style="font-size: 0.62rem; color: var(--ink-3); line-height: 1.45"
-            >
-              Pilih bagian anggaran tujuan. Seluruh pemasukan ini masuk manual
-              ke alokasi yang kamu pilih (tidak ada pembagian otomatis).
-            </div>
           </div>
 
           <div class="field" id="fieldTujuanBudget" style="display: none">
@@ -2791,24 +3018,11 @@
               <option value="cash_bank">💵 Cash → 🏦 Bank</option>
               <option value="cash_cash">💵 Cash → 💵 Cash</option>
             </select>
-            <div
-              style="font-size: 0.62rem; color: var(--ink-3); line-height: 1.45"
-            >
-              Untuk pindah antar-budget, pilih sumber dan tujuan saldo.
-              Perpindahan ini
-              <b>bukan pengeluaran</b> dan tidak mengurangi total uang.
-            </div>
           </div>
 
           <div class="field" id="fieldMetode" style="display: none">
             <label>Metode Pembayaran</label>
             <select id="fMetode"></select>
-            <div
-              style="font-size: 0.62rem; color: var(--ink-3); line-height: 1.45"
-            >
-              Cash mengurangi saldo Cash. Semua metode non-tunai mengurangi
-              saldo Bank pada budget yang dipilih.
-            </div>
           </div>
 
           <div class="field" id="fieldArah" style="display: none">
@@ -2873,7 +3087,7 @@
                 id="celOptOut"
                 onclick="setCelMode('pengeluaran')"
               >
-                🌸 Pengeluaran
+                💸 Pengeluaran
               </div>
               <div
                 class="type-opt"
@@ -2885,21 +3099,6 @@
             </div>
           </div>
 
-          <div
-            class="hint-sbl"
-            id="celHint"
-            style="
-              background: var(--gold-soft);
-              border-color: #ffe1ad;
-              color: #a66b13;
-            "
-          >
-            💰 Uang ini diambil dari <b>saldo Celengan</b> (akumulasi semua
-            bulan yang tercatat), <b>bukan</b> dari alokasi anggaran bulan
-            berjalan. Transaksi ini tetap tercatat sebagai <b>pengeluaran</b> di
-            riwayat & laporan bulan ini.
-          </div>
-
           <div class="field">
             <label>Kategori Celengan</label>
             <select id="fCelKat" onchange="updateCelenganSaldoInfo()"></select>
@@ -2908,13 +3107,6 @@
           <div class="field" id="fieldCelTarget" style="display: none">
             <label>Pindahkan Ke</label>
             <select id="fCelTarget"></select>
-            <div
-              style="font-size: 0.62rem; color: var(--ink-3); line-height: 1.45"
-            >
-              Saldo akan ditambahkan ke alokasi bujet bulan ini — bisa Makan,
-              Transportasi, Jajan, dll., atau bagian Celengan lain (Tabungan,
-              Dana Darurat, Dana Insidental, Investasi).
-            </div>
           </div>
 
           <div class="field">
@@ -2923,13 +3115,6 @@
               id="fCelMetode"
               onchange="updateCelenganSaldoInfo()"
             ></select>
-            <div
-              id="fCelMetodeHint"
-              style="font-size: 0.62rem; color: var(--ink-3); line-height: 1.45"
-            >
-              Cash mengurangi saldo Celengan Cash. Semua metode non-tunai
-              mengurangi saldo Celengan Bank.
-            </div>
           </div>
 
           <div
@@ -2998,20 +3183,6 @@
               >
             </h3>
             <button class="sheet-close" onclick="closeScanModal()">✕</button>
-          </div>
-
-          <div
-            class="hint-sbl"
-            style="
-              background: var(--gold-soft);
-              border-color: #ffe1ad;
-              color: #a66b13;
-            "
-          >
-            📷 Foto/upload struk, sistem coba baca nama & harga tiap item
-            otomatis. Hasil baca <b>bisa diedit dulu</b> sebelum disimpan — tiap
-            item bakal tercatat <b>terpisah per produk</b> di Riwayat, bukan
-            digabung jadi satu total belanja.
           </div>
 
           <div class="field">
@@ -3182,9 +3353,6 @@
             <div class="more-icon">👤</div>
             <div class="more-text">
               <div class="more-title" id="moreAccountEmail">-</div>
-              <div class="more-desc">
-                Akun kamu saat ini · data tersinkron otomatis
-              </div>
             </div>
             <button class="more-btn danger" onclick="doLogout()">Keluar</button>
           </div>
@@ -3192,9 +3360,6 @@
             <div class="more-icon">🔐</div>
             <div class="more-text">
               <div class="more-title">Belum masuk akun</div>
-              <div class="more-desc">
-                Masuk supaya transaksi tersimpan aman di akun kamu
-              </div>
             </div>
             <button class="more-btn" onclick="openAuthOverlay('login')">
               Masuk
@@ -3205,9 +3370,6 @@
             <div class="more-icon">🎯</div>
             <div class="more-text">
               <div class="more-title">Target Harian</div>
-              <div class="more-desc">
-                Batas pengeluaran per hari, gambar &amp; kata-kata widget
-              </div>
             </div>
             <button
               class="more-btn"
@@ -3224,9 +3386,6 @@
             <div class="more-icon">🗑️</div>
             <div class="more-text">
               <div class="more-title">Hapus Semua Data</div>
-              <div class="more-desc">
-                Mengosongkan seluruh riwayat transaksi
-              </div>
             </div>
             <button class="more-btn danger" onclick="resetAllData()">
               Hapus
@@ -3262,24 +3421,13 @@
             />
           </div>
 
-          <div class="tgt-block" style="background: #faf8ff">
+          <div class="tgt-block" style="background: #fffdf8">
             <h4>📅 Batas khusus per periode</h4>
-            <div class="tgt-hint" style="margin-top: 0">
-              Contoh: Rp 25.000 dari 17 Nov sampai 30 Nov. Kosongkan
-              <b>tanggal akhir</b> kalau berlaku seterusnya. Di luar periode,
-              dipakai batas standar di atas. Kalau periodenya tumpang tindih,
-              yang mulainya paling baru yang dipakai.
-            </div>
+
             <div id="tgtPeriods"></div>
             <button class="tgt-btn" type="button" onclick="tgtAddPeriod()">
               + Tambah periode
             </button>
-          </div>
-
-          <div class="tgt-hint">
-            Kata-kata bisa pakai kode: <b>{terpakai}</b> <b>{target}</b>
-            <b>{sisa}</b> <b>{lebih}</b> <b>{persen}</b> — nanti otomatis
-            diganti angka hari ini.
           </div>
 
           <!-- LEBIH -->
@@ -3370,13 +3518,7 @@
             </div>
           </div>
 
-          <div class="tgt-hint" style="margin-top: 0">
-            <b>Ikon di layar utama HP:</b> salin link widget, buka di Chrome
-            (Android) atau Safari (iPhone), lalu menu ⋮ / tombol Bagikan →
-            <i>Tambahkan ke Layar Utama</i>. Ikon itu langsung membuka target
-            harian layar penuh. Link:
-            <span id="tgtWidgetLink" style="word-break: break-all"></span>
-          </div>
+          <span id="tgtWidgetLink" hidden></span>
           <div class="tgt-btns" style="margin-bottom: 14px">
             <button class="tgt-btn" type="button" onclick="copyWidgetLink()">
               🔗 Salin link widget
@@ -3428,19 +3570,19 @@
             <button class="btn-google" onclick="googleSignIn()">
               <svg width="18" height="18" viewBox="0 0 48 48">
                 <path
-                  fill="#FFC107"
+                  fill="#d3a15f"
                   d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l6-6C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.2-.1-2.3-.4-3.5z"
                 />
                 <path
-                  fill="#FF3D00"
+                  fill="#c9695a"
                   d="M6.3 14.7l6.6 4.8C14.6 15.3 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l6-6C34.6 5.1 29.6 3 24 3c-7.4 0-13.7 4.2-16.9 10.3z"
                 />
                 <path
-                  fill="#4CAF50"
+                  fill="#4f9674"
                   d="M24 45c5.5 0 10.4-2.1 14.1-5.6l-6.5-5.5C29.5 35.6 26.9 36.5 24 36.5c-5.2 0-9.6-3.3-11.2-8l-6.6 5.1C9.2 40.5 16 45 24 45z"
                 />
                 <path
-                  fill="#1976D2"
+                  fill="#2f6b5e"
                   d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.9l6.5 5.5C40.7 36.5 44 30.9 44 24c0-1.2-.1-2.3-.4-3.5z"
                 />
               </svg>
@@ -3534,19 +3676,19 @@
             <button class="btn-google" onclick="googleSignIn()">
               <svg width="18" height="18" viewBox="0 0 48 48">
                 <path
-                  fill="#FFC107"
+                  fill="#d3a15f"
                   d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l6-6C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.2-.1-2.3-.4-3.5z"
                 />
                 <path
-                  fill="#FF3D00"
+                  fill="#c9695a"
                   d="M6.3 14.7l6.6 4.8C14.6 15.3 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l6-6C34.6 5.1 29.6 3 24 3c-7.4 0-13.7 4.2-16.9 10.3z"
                 />
                 <path
-                  fill="#4CAF50"
+                  fill="#4f9674"
                   d="M24 45c5.5 0 10.4-2.1 14.1-5.6l-6.5-5.5C29.5 35.6 26.9 36.5 24 36.5c-5.2 0-9.6-3.3-11.2-8l-6.6 5.1C9.2 40.5 16 45 24 45z"
                 />
                 <path
-                  fill="#1976D2"
+                  fill="#2f6b5e"
                   d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.9l6.5 5.5C40.7 36.5 44 30.9 44 24c0-1.2-.1-2.3-.4-3.5z"
                 />
               </svg>
@@ -3601,11 +3743,6 @@
           <!-- LUPA PASSWORD -->
           <div id="authViewLupa" style="display: none">
             <div class="auth-title">Reset Password</div>
-            <div class="auth-switch">
-              Masukkan email akun kamu. Kami akan kirim email konfirmasi untuk
-              memastikan benar kamu yang minta reset — buka email itu dan klik
-              tombol konfirmasi untuk lanjut atur password baru di sini.
-            </div>
             <div class="field">
               <label>Email</label>
               <input
@@ -3742,147 +3879,147 @@
           key: "Makan & Dapur",
           g: "k",
           icon: "🍛",
-          color: "#ff7a8a",
+          color: "#c9695a",
           desc: "Makan sehari-hari dan belanja bahan masakan secara umum.",
         },
         {
           key: "Sarapan",
           g: "k",
           icon: "☕",
-          color: "#f4b860",
+          color: "#d3a15f",
           desc: "Kopi, teh, roti, bubur, nasi pagi, atau menu sarapan lainnya.",
         },
         {
           key: "Makan Siang",
           g: "k",
           icon: "🍛",
-          color: "#ff9f6e",
+          color: "#de9080",
           desc: "Nasi, lauk, kantin, warung, restoran, atau pesan online.",
         },
         {
           key: "Makan Malam",
           g: "k",
           icon: "🍽️",
-          color: "#ff8fab",
+          color: "#de9080",
           desc: "Makan malam di rumah, warung, restoran, atau pesan makanan.",
         },
         {
           key: "Sayur",
           g: "k",
           icon: "🥬",
-          color: "#88c999",
+          color: "#7fb0a1",
           desc: "Sayuran segar, lalapan, bahan sop, tumisan, dan kebutuhan sayur harian.",
         },
         {
           key: "Kebutuhan Dapur/Masak",
           g: "k",
           icon: "🧂",
-          color: "#c79a5b",
+          color: "#d3a15f",
           desc: "Beras, minyak, telur, bumbu dapur, gas, dan bahan masakan.",
         },
         {
           key: "Buah-Buahan",
           g: "k",
           icon: "🍎",
-          color: "#ff7a8a",
+          color: "#c9695a",
           desc: "Buah segar, jus buah, salad buah, dan kebutuhan buah harian.",
         },
         {
           key: "Transportasi",
           g: "r",
           icon: "🛵",
-          color: "#67b7dc",
+          color: "#6f98ac",
           desc: "Bensin, ojek online, angkot, parkir, tol, dan transportasi umum.",
         },
         {
           key: "Laundry",
           g: "l",
           icon: "🧺",
-          color: "#7fc8a9",
+          color: "#7fb0a1",
           desc: "Laundry kiloan, detergen, pelembut, dan kebutuhan mencuci.",
         },
         {
           key: "Pewangi",
           g: "l",
-          icon: "🌸",
-          color: "#f6aac2",
+          icon: "🌿",
+          color: "#de9080",
           desc: "Pewangi pakaian, pelembut, dan pengharum untuk cucian.",
         },
         {
           key: "Jajan",
           g: "w",
           icon: "🧋",
-          color: "#d66ba0",
+          color: "#a96f86",
           desc: "Jajan, cemilan, minuman kekinian, self reward, dan pengeluaran personal yang sifatnya bukan kebutuhan pokok.",
         },
         {
           key: "Kuota Internet",
           g: "q",
           icon: "📶",
-          color: "#4f8cff",
+          color: "#6f98ac",
           desc: "Paket data, pulsa, kuota internet, WiFi, dan langganan internet.",
         },
         {
           key: "Perawatan Diri",
           g: "p",
           icon: "🧴",
-          color: "#ffb3c7",
+          color: "#de9080",
           desc: "Skincare, makeup, alat mandi, dan perawatan diri lainnya.",
         },
         {
           key: "Skincare",
           g: "p",
           icon: "🫧",
-          color: "#ffb3c7",
+          color: "#de9080",
           desc: "Serum, moisturizer, sunscreen, toner, facial wash, dan perawatan wajah.",
         },
         {
           key: "Makeup",
           g: "p",
           icon: "💄",
-          color: "#d66ba0",
+          color: "#a96f86",
           desc: "Foundation, lipstik, mascara, bedak, blush on, brush, dan alat makeup.",
         },
         {
           key: "Alat Mandi",
           g: "p",
           icon: "🧴",
-          color: "#79c7d9",
+          color: "#6f98ac",
           desc: "Sabun, shampo, sikat gigi, pasta gigi, lulur, dan perlengkapan mandi.",
         },
         {
           key: "Kuliah",
           g: "u",
           icon: "🎓",
-          color: "#c79a5b",
+          color: "#d3a15f",
           desc: "UKT/SPP, buku, print & fotokopi, praktikum, kursus, dan perlengkapan kuliah.",
         },
         {
           key: "Tabungan",
           g: "t",
           icon: "🏦",
-          color: "#8b7cf6",
+          color: "#47897a",
           desc: "Pengeluaran dari alokasi tabungan. Jika dipakai, jumlahnya akan mengurangi kelompok Tabungan.",
         },
         {
           key: "Dana Darurat",
           g: "c",
           icon: "🛡️",
-          color: "#f4b860",
+          color: "#d3a15f",
           desc: "Simpanan untuk kebutuhan mendadak, darurat, atau pengeluaran tak terduga.",
         },
         {
           key: "Dana Insidental",
           g: "h",
           icon: "🧰",
-          color: "#f08a5d",
+          color: "#de9080",
           desc: "Pengeluaran insidental yang tidak rutin dan tidak masuk kelompok lain.",
         },
         {
           key: "Investasi",
           g: "e",
           icon: "🪙",
-          color: "#d9a441",
+          color: "#d3a15f",
           desc: "Alokasi khusus untuk membeli atau menabung emas secara bertahap.",
         },
         {
@@ -3896,21 +4033,21 @@
           key: "Rumah",
           g: "h",
           icon: "🏠",
-          color: "#a78bfa",
+          color: "#7fb0a1",
           desc: "Kos, kontrakan, listrik, kebersihan rumah, dan kebutuhan hunian (diambil dari Dana Insidental).",
         },
         {
           key: "Outfit",
           g: "h",
           icon: "👗",
-          color: "#b998ff",
+          color: "#7d76a8",
           desc: "Baju, sepatu, celana, tas, hijab, aksesoris, dan kebutuhan fashion (diambil dari Dana Insidental).",
         },
         {
           key: "Air",
           g: "h",
           icon: "💧",
-          color: "#38bdf8",
+          color: "#6f98ac",
           desc: "Galon air minum, PDAM, air mineral, dan kebutuhan air (diambil dari Dana Insidental).",
         },
         {
@@ -3987,12 +4124,14 @@
           ([, b]) => b.label === cleanKat,
         );
         if (byLabel) return byLabel[0];
-        return "h";
+        return "d";
       }
 
       // Pengeluaran Daily Life ditandai dailyLife:true. Kategori (Sarapan,
       // Jajan, dst) tetap dicatat apa adanya, tapi uangnya diambil dari kantong "d".
       function groupOfExpense(r) {
+        if (r && !r.dailyLife && r.kantong && BUDGET_GROUPS[r.kantong])
+          return r.kantong;
         return r && r.dailyLife
           ? "d"
           : groupOfKategori((r && r.kategori) || "Lainnya");
@@ -4248,7 +4387,7 @@
         if (!el) {
           el = document.createElement("div");
           el.id = "chartTooltipGlobal";
-          el.style.cssText = `position:fixed;display:none;z-index:90;pointer-events:none;background:rgba(39,34,56,.94);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:.68rem;font-weight:700;padding:8px 10px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.22);max-width:220px;line-height:1.35;`;
+          el.style.cssText = `position:fixed;display:none;z-index:90;pointer-events:none;background:rgba(34, 51, 46,.94);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:.68rem;font-weight:700;padding:8px 10px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.22);max-width:220px;line-height:1.35;`;
           document.body.appendChild(el);
         }
         return el;
@@ -4523,7 +4662,7 @@
           .join("");
         return `<div class="budget-detail" id="bd-${group}">
           <div class="budget-detail-head"><span>Terpakai ${pct}%</span><span>${sisa >= 0 ? "Sisa " + fmt(sisa) : "Lebih " + fmt(Math.abs(sisa))}</span></div>
-          <div class="budget-detail-note">Pengeluaran mengurangi total budget. Pindah saldo antar-budget hanya memindahkan alokasi dan saldo, <b>bukan pengeluaran</b>. Bank ↔ Cash dalam budget yang sama hanya mengubah lokasi saldo. Pengeluaran dari saldo Celengan (💰) tetap tercatat di sini tapi <b>tidak mengurangi</b> bujet bulan ini, karena uangnya diambil dari saldo Celengan.</div>
+          
           <div class="budget-detail-list">${items || `<div class="budget-detail-note">Belum ada transaksi untuk bagian ini.</div>`}</div>
         </div>`;
       }
@@ -4640,6 +4779,9 @@
       function updateAuthUI() {
         const loggedIn = !!currentUser;
         document.getElementById("monthPickerWrap").style.display = loggedIn
+          ? "flex"
+          : "none";
+        document.getElementById("monthNav").style.display = loggedIn
           ? "flex"
           : "none";
         document.getElementById("topbarAuthArea").style.display = loggedIn
@@ -4979,6 +5121,23 @@
           unsubData = ref.onSnapshot(
             async (snap) => {
               if (snap.exists) {
+                const remoteKC = snap.data().kantong;
+                if (remoteKC) {
+                  KC = Object.assign(
+                    { custom: [], on: {}, ren: {}, target: {} },
+                    remoteKC,
+                  );
+                  try {
+                    localStorage.setItem(KC_KEY, JSON.stringify(KC));
+                  } catch (e) {}
+                  applyKantong();
+                } else if (
+                  KC.custom.length ||
+                  Object.keys(KC.ren).length ||
+                  Object.keys(KC.target).length
+                ) {
+                  kcSave();
+                }
                 data = normalizeDataRows(snap.data().transactions || []);
                 if (snap.data().dailyTarget) {
                   dailyTarget = mergeDaily(snap.data().dailyTarget);
@@ -5096,6 +5255,7 @@
       }
 
       function ensureMonthOptions() {
+        if (!currentMonth) currentMonth = freeMonth = thisYm();
         const months = transactionMonths();
         const nowYm = thisYm();
 
@@ -5136,7 +5296,8 @@
         if (!months.length) {
           monthSel.innerHTML = `<option value="">Belum ada transaksi</option>`;
           monthSel.disabled = true;
-          currentMonth = null;
+          currentMonth =
+            keepMonth && keepMonth === freeMonth ? freeMonth : null;
           return;
         }
 
@@ -5149,7 +5310,7 @@
           .join("");
 
         const target =
-          keepMonth && months.includes(keepMonth)
+          keepMonth && (months.includes(keepMonth) || keepMonth === freeMonth)
             ? keepMonth
             : months[months.length - 1];
 
@@ -5227,7 +5388,7 @@
       // Kategori pengeluaran biasa = alokasi anggaran (tanpa Daily Life)
       function mainExpenseCategoryOptions() {
         return Object.entries(BUDGET_GROUPS)
-          .filter(([key]) => key !== "d")
+          .filter(([key]) => kantongVisible(key))
           .map(
             ([, b]) =>
               `<option value="${b.label}">${b.icon} ${b.label}</option>`,
@@ -5239,7 +5400,7 @@
       function resolveExpenseCategory(r) {
         const nk = normalizeKategori(r.kategori || "Lainnya");
         const g = groupOfKategori(nk);
-        const kat = BUDGET_GROUPS[g === "d" ? "h" : g].label;
+        const kat = (BUDGET_GROUPS[g] || BUDGET_GROUPS.d).label;
         let sub = r.subKategori || "";
         if (!sub && g === "k" && MAKAN_SUB.some((x) => x.key === nk)) sub = nk;
         return { kat, sub };
@@ -5259,6 +5420,7 @@
 
       function budgetGroupOptions() {
         return Object.entries(BUDGET_GROUPS)
+          .filter(([key]) => kantongVisible(key))
           .map(
             ([key, b]) =>
               `<option value="${key}">${b.icon} ${b.label}</option>`,
@@ -5270,6 +5432,7 @@
         return (
           `<option value="" disabled>Pilih alokasi anggaran…</option>` +
           Object.entries(BUDGET_GROUPS)
+            .filter(([key]) => kantongVisible(key))
             .map(
               ([key, b]) =>
                 `<option value="${key}">${b.icon} ${b.label}</option>`,
@@ -5301,8 +5464,10 @@
         document.getElementById("fMetode").value = "qris";
         document.getElementById("fArah").value = "bank_cash";
         document.getElementById("fWalletTransfer").value = "bank_bank";
-        document.getElementById("fTujuanBudget").value = "k";
-        document.getElementById("fAlokasiPemasukan").value = "k";
+        document.getElementById("fTujuanBudget").value = "d";
+        document.getElementById("fAlokasiPemasukan").innerHTML =
+          incomeAllocationOptions();
+        document.getElementById("fAlokasiPemasukan").value = "d";
         document.getElementById("fSubKat").value = "";
         setTipe("pemasukan");
         document.getElementById("modalAdd").classList.add("show");
@@ -5312,6 +5477,10 @@
         if (!requireAuth()) return;
         const r = data.find((d) => d.id === id);
         if (!r || r.auto || r.tipe === "pemasukan_tetap") return;
+        if (r.dariCelengan) {
+          showToast("Transaksi Celengan: hapus lalu input ulang", true);
+          return;
+        }
 
         openAddModal();
         editingId = id;
@@ -5352,7 +5521,7 @@
         } else {
           setTipe("pemasukan");
           document.getElementById("fAlokasiPemasukan").value =
-            r.alokasiManual && r.alokasiGroup ? r.alokasiGroup : "k";
+            r.alokasiManual && r.alokasiGroup ? r.alokasiGroup : "d";
         }
 
         document.getElementById("submitLabel").textContent =
@@ -5384,7 +5553,11 @@
 
       function celenganCategoryOptions() {
         return Object.entries(BUDGET_GROUPS)
-          .filter(([key]) => !AUTO_CARRY_GROUPS.includes(key))
+          .filter(
+            ([key]) =>
+              !AUTO_CARRY_GROUPS.includes(key) &&
+              (key !== "h" || hitungCelengan().totalH > 0),
+          )
           .map(
             ([key, b]) =>
               `<option value="${key}">${b.icon} ${b.label}</option>`,
@@ -5406,38 +5579,21 @@
           .classList.toggle("sel-transfer", mode === "pindah");
 
         const fieldCelTarget = document.getElementById("fieldCelTarget");
-        const celHint = document.getElementById("celHint");
         const metodeLabelEl = document.getElementById("fCelMetodeLabel");
-        const metodeHintEl = document.getElementById("fCelMetodeHint");
         const metodeSel = document.getElementById("fCelMetode");
         const submitLabel = document.getElementById("celSubmitLabel");
 
         fieldCelTarget.style.display = mode === "pindah" ? "" : "none";
 
         if (mode === "pindah") {
-          celHint.innerHTML =
-            "🔄 Saldo <b>Celengan</b> dipindahkan jadi <b>alokasi bujet bulan ini</b> " +
-            "— bisa ke Makan, Transportasi, Jajan, dll., atau bagian Celengan lain " +
-            "(Tabungan, Dana Darurat, Dana Insidental, Investasi). " +
-            "Perpindahan ini <b>bukan pengeluaran</b>, tapi tetap mengurangi " +
-            "saldo Celengan asal.";
           metodeLabelEl.textContent = "Lokasi Saldo";
-          metodeHintEl.textContent =
-            "Cash Celengan pindah jadi saldo Cash alokasi. Bank Celengan pindah jadi saldo Bank alokasi.";
           metodeSel.innerHTML =
             `<option value="cash">💵 Cash</option>` +
             `<option value="bank">🏦 Bank</option>`;
           metodeSel.value = "bank";
           submitLabel.textContent = "Pindahkan ke Alokasi Anggaran";
         } else {
-          celHint.innerHTML =
-            "💰 Uang ini diambil dari <b>saldo Celengan</b> (akumulasi semua " +
-            "bulan yang tercatat), <b>bukan</b> dari alokasi anggaran bulan " +
-            "berjalan. Transaksi ini tetap tercatat sebagai <b>pengeluaran</b> di " +
-            "riwayat & laporan bulan ini.";
           metodeLabelEl.textContent = "Metode Pembayaran";
-          metodeHintEl.textContent =
-            "Cash mengurangi saldo Celengan Cash. Semua metode non-tunai mengurangi saldo Celengan Bank.";
           metodeSel.innerHTML = METODE_PEMBAYARAN.map(
             (m) => `<option value="${m.key}">${m.label}</option>`,
           ).join("");
@@ -5453,7 +5609,7 @@
           celenganCategoryOptions();
         document.getElementById("fCelTarget").innerHTML =
           monthlyBudgetGroupOptions();
-        document.getElementById("fCelTarget").value = "k";
+        document.getElementById("fCelTarget").value = "d";
         document.getElementById("fCelTanggal").value = todayStr();
         document.getElementById("fCelKet").value = "";
         document.getElementById("fCelJumlah").value = "";
@@ -5539,6 +5695,7 @@
             ket,
             jml,
             kategori: BUDGET_GROUPS[group].label,
+            kantong: group,
             metode,
             dariCelengan: true,
           });
@@ -5582,18 +5739,9 @@
         if (same) {
           fieldArah.style.display = "";
           fieldWalletTransfer.style.display = "none";
-          hintTransfer.innerHTML =
-            "🔄 Pindah saldo <b>Bank ↔ Cash</b> dalam budget yang sama. " +
-            "Perpindahan ini <b>bukan pengeluaran</b>.";
         } else {
           fieldArah.style.display = "none";
           fieldWalletTransfer.style.display = "";
-          hintTransfer.innerHTML =
-            "🔄 Pindah saldo dari <b>" +
-            (BUDGET_GROUPS[source]?.label || "Budget asal") +
-            "</b> ke <b>" +
-            (BUDGET_GROUPS[target]?.label || "Budget tujuan") +
-            "</b>. Perpindahan ini <b>bukan pengeluaran</b>.";
         }
       }
 
@@ -5657,7 +5805,7 @@
         const fieldScanStruk = document.getElementById("fieldScanStruk");
         fieldScanStruk.style.display = t === "pengeluaran" ? "" : "none";
 
-        hintTransfer.style.display = t === "transfer_saldo" ? "" : "none";
+        hintTransfer.style.display = "none";
         fieldKat.style.display = t === "pemasukan" ? "none" : "";
         fieldMetode.style.display = t === "pengeluaran" ? "" : "none";
         fieldTujuanBudget.style.display = t === "transfer_saldo" ? "" : "none";
@@ -5793,6 +5941,7 @@
             ket,
             jml,
             kategori: kat,
+            kantong: group,
             ...(subKat ? { subKategori: subKat } : {}),
             metode,
             ...(currentDL ? { dailyLife: true } : {}),
@@ -5804,7 +5953,7 @@
           }
           const alokasi =
             currentTipe === "pemasukan"
-              ? document.getElementById("fAlokasiPemasukan")?.value || "k"
+              ? document.getElementById("fAlokasiPemasukan")?.value || "d"
               : "";
 
           payload = {
@@ -5852,6 +6001,7 @@
       }
 
       async function hapusTransaksi(id) {
+        if (!confirm("Hapus transaksi ini?")) return;
         data = data.filter((d) => d.id !== id);
         await saveData();
         await syncCarryoversUpToCurrent();
@@ -6577,6 +6727,22 @@
         }
 
         const ym = bulanOf(tanggal);
+        const bucket = metode === "cash" ? "cash" : "bank";
+        const perGroup = {};
+        valid.forEach((it) => {
+          const g = currentDL ? "d" : groupOfKategori(it.kat);
+          perGroup[g] = (perGroup[g] || 0) + Number(it.harga);
+        });
+        for (const [g, total] of Object.entries(perGroup)) {
+          const available = walletStatsForGroup(rowsForMonth(ym), g)[bucket];
+          if (total > available) {
+            showToast(
+              `⚠️ Saldo ${bucket === "cash" ? "Cash" : "Bank"} pada budget ${BUDGET_GROUPS[g].label} hanya ${fmt(available)}`,
+              true,
+            );
+            return;
+          }
+        }
         let baseId = Date.now();
         valid.forEach((it, i) => {
           data.push({
@@ -6588,6 +6754,7 @@
             jml: it.harga,
             kategori:
               currentDL && DL_EXCLUDE.includes(it.kat) ? "Lainnya" : it.kat,
+            kantong: currentDL ? "d" : groupOfKategori(it.kat),
             metode,
             dariScan: true,
             ...(currentDL ? { dailyLife: true } : {}),
@@ -6803,7 +6970,384 @@
         if (changed) await saveData();
       }
 
+      /* ===== FILTER BULAN: ‹ DES 2026 ▾ › ===== */
+      let freeMonth = null;
+      function ymShift(ym, d) {
+        let [y, m] = ym.split("-").map(Number);
+        m += d;
+        while (m < 1) {
+          m += 12;
+          y--;
+        }
+        while (m > 12) {
+          m -= 12;
+          y++;
+        }
+        return y + "-" + String(m).padStart(2, "0");
+      }
+      function monthMin() {
+        const t =
+          typeof transactionMonths === "function"
+            ? transactionMonths().slice().sort()[0]
+            : null;
+        const lim = ymShift(thisYm(), -24);
+        return t && t < lim ? t : lim;
+      }
+      function updateMonthLabel() {
+        const ym = currentMonth || thisYm();
+        const el = document.getElementById("mLabel");
+        if (el)
+          el.textContent =
+            BLN[Number(ym.split("-")[1]) - 1].toUpperCase() +
+            " " +
+            ym.split("-")[0] +
+            " ▾";
+        const p = document.getElementById("mPrev"),
+          n = document.getElementById("mNext");
+        if (p) p.disabled = ym <= monthMin();
+        if (n) n.disabled = ym >= thisYm();
+      }
+      function gotoMonth(ym) {
+        if (ym < monthMin() || ym > thisYm()) return;
+        freeMonth = ym;
+        currentMonth = ym;
+        const ys = document.getElementById("yearPicker"),
+          ms = document.getElementById("monthPicker");
+        const y = ym.split("-")[0];
+        if (ys && ![...ys.options].some((o) => o.value === y))
+          ys.add(new Option(y, y));
+        if (ys) ys.value = y;
+        if (ms && ![...ms.options].some((o) => o.value === ym))
+          ms.add(new Option(BLN[Number(ym.split("-")[1]) - 1], ym));
+        if (ms) {
+          ms.disabled = false;
+          ms.value = ym;
+        }
+        closeMonthSheet();
+        renderHome();
+        renderReport();
+        renderHistory();
+      }
+      function stepMonth(d) {
+        gotoMonth(ymShift(currentMonth || thisYm(), d));
+      }
+      function closeMonthSheet() {
+        const e = document.getElementById("mSheet");
+        if (e) e.remove();
+      }
+      function openMonthSheet(year) {
+        closeMonthSheet();
+        const cur = currentMonth || thisYm();
+        year = year || Number(cur.split("-")[0]);
+        const maxY = Number(thisYm().split("-")[0]),
+          minY = Number(monthMin().split("-")[0]);
+        const cells = BLN.map((n, i) => {
+          const ym = year + "-" + String(i + 1).padStart(2, "0");
+          const dis = ym > thisYm() || ym < monthMin();
+          const on = ym === cur;
+          return `<button ${dis ? "disabled" : ""} onclick="gotoMonth('${ym}')" style="padding:14px 0;border-radius:14px;border:1.5px solid ${on ? "var(--mint-700)" : "var(--line)"};background:${on ? "var(--mint-700)" : "#fff"};color:${on ? "#fff" : "var(--ink)"};opacity:${dis ? ".35" : 1};cursor:pointer;font-family:inherit">${n}</button>`;
+        }).join("");
+        const el = document.createElement("div");
+        el.id = "mSheet";
+        el.onclick = (e) => {
+          if (e.target === el) closeMonthSheet();
+        };
+        el.style.cssText =
+          "position:fixed;inset:0;background:rgba(34, 51, 46,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999";
+        el.innerHTML = `<div style="background:#fffdf8;width:100%;max-width:432px;border-radius:26px 26px 0 0;padding:22px 20px 28px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <button class="mnav-btn" ${year <= minY ? "disabled" : ""} onclick="openMonthSheet(${year - 1})">‹</button>
+            <div style="font:700 1.5rem 'Fraunces',serif">${year}</div>
+            <button class="mnav-btn" ${year >= maxY ? "disabled" : ""} onclick="openMonthSheet(${year + 1})">›</button></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${cells}</div></div>`;
+        document.body.appendChild(el);
+      }
+
+      /* ===== KANTONG YANG BISA DIEDIT (nama, ikon, tambah/sembunyikan, target per bulan) ===== */
+      const KC_KEY = "dompetin_kantong_v1";
+      const KC_FIXED = ["d", "t", "c", "e"];
+      const KC_LEGACY = ["k", "r", "l", "w", "q", "p", "u"];
+      const KC_COLORS = [
+        "#47897a",
+        "#a96f86",
+        "#b8c77a",
+        "#7d76a8",
+        "#d3a15f",
+        "#6f98ac",
+      ];
+      function kcLoad() {
+        const base = { custom: [], on: {}, ren: {}, target: {} };
+        try {
+          return Object.assign(
+            base,
+            JSON.parse(localStorage.getItem(KC_KEY)) || {},
+          );
+        } catch (e) {
+          return base;
+        }
+      }
+      let KC = kcLoad();
+      function kcSave() {
+        try {
+          localStorage.setItem(KC_KEY, JSON.stringify(KC));
+        } catch (e) {}
+        if (currentUser)
+          db.collection("domvryn_users")
+            .doc(currentUser.uid)
+            .set({ kantong: KC }, { merge: true })
+            .catch(() => showToast("⚠️ Kantong gagal disinkronkan", true));
+      }
+      function applyKantong() {
+        BUDGET_GROUPS.d.label = "Kantong Utama";
+        BUDGET_GROUPS.d.icon = "👛";
+        Object.entries(KC.ren).forEach(([k, v]) => {
+          if (BUDGET_GROUPS[k]) {
+            BUDGET_GROUPS[k].label = v.label;
+            BUDGET_GROUPS[k].icon = v.icon;
+          }
+        });
+        KC.custom.forEach((c, i) => {
+          BUDGET_GROUPS[c.id] = { label: c.label, icon: c.icon };
+          if (!AUTO_CARRY_GROUPS.includes(c.id)) AUTO_CARRY_GROUPS.push(c.id);
+          try {
+            BUDGET_GROUP_COLORS[c.id] = KC_COLORS[i % KC_COLORS.length];
+          } catch (e) {}
+        });
+      }
+      applyKantong();
+      function kcHasData(g) {
+        try {
+          return (
+            Math.abs(budgetAllocation(data, g)) > 0 ||
+            Math.abs(sumOutByGroup(data, g)) > 0
+          );
+        } catch (e) {
+          return false;
+        }
+      }
+      function kantongVisible(g) {
+        if (!BUDGET_GROUPS[g]) return false;
+        if (g === "h") return false;
+        if (KC_FIXED.includes(g)) return true;
+        if (KC_LEGACY.includes(g)) return !!KC.on[g] || kcHasData(g);
+        const c = KC.custom.find((x) => x.id === g);
+        return !!c && (!c.hide || kcHasData(g));
+      }
+      function kcTarget(ym, g) {
+        const ks = Object.keys(KC.target)
+          .filter((k) => k <= ym && KC.target[k][g] != null)
+          .sort();
+        return ks.length ? Number(KC.target[ks[ks.length - 1]][g]) || 0 : 0;
+      }
+      function kcMonth() {
+        return currentMonth || new Date().toISOString().slice(0, 7);
+      }
+      function kcCollect() {
+        const ym = kcMonth();
+        const ids = [...KC_LEGACY, ...KC.custom.map((c) => c.id)];
+        ids.forEach((g) => {
+          const n = document.getElementById("kc_n_" + g);
+          if (!n) return;
+          const label = n.value.trim() || BUDGET_GROUPS[g].label;
+          const icon =
+            document.getElementById("kc_i_" + g).value.trim() ||
+            BUDGET_GROUPS[g].icon;
+          const on = document.getElementById("kc_a_" + g).checked;
+          const amt = Number(document.getElementById("kc_t_" + g).value) || 0;
+          if (KC_LEGACY.includes(g)) {
+            KC.ren[g] = { label, icon };
+            KC.on[g] = on;
+          } else {
+            const c = KC.custom.find((x) => x.id === g);
+            c.label = label;
+            c.icon = icon;
+            c.hide = !on;
+          }
+          KC.target[ym] = KC.target[ym] || {};
+          KC.target[ym][g] = amt;
+        });
+      }
+      function kcSimpan() {
+        // kunci ID kantong di transaksi lama sebelum namanya berubah
+        let stamped = false;
+        data.forEach((r) => {
+          if (r.tipe === "pengeluaran" && !r.dailyLife && !r.kantong) {
+            r.kantong = groupOfExpense(r);
+            stamped = true;
+          }
+        });
+        if (stamped) saveData();
+        kcCollect();
+        kcSave();
+        applyKantong();
+        closeKantong();
+        renderHome();
+      }
+      function kcTambah() {
+        kcCollect();
+        KC.custom.push({
+          id: "x" + Date.now().toString(36),
+          label: "Kantong baru",
+          icon: "🧺",
+          hide: false,
+        });
+        kcSave();
+        applyKantong();
+        openKantong();
+      }
+      function closeKantong() {
+        const el = document.getElementById("kcMgr");
+        if (el) el.remove();
+      }
+      function openKantong() {
+        closeKantong();
+        const ym = kcMonth();
+        const ids = [...KC_LEGACY, ...KC.custom.map((c) => c.id)];
+        const inp =
+          "padding:10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink);min-width:0";
+        const rows = ids
+          .map((g) => {
+            const b = BUDGET_GROUPS[g];
+            const locked = kcHasData(g);
+            const on = kantongVisible(g);
+            return `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="kc_i_${g}" value="${b.icon}" maxlength="4" style="${inp};width:54px;text-align:center;font-size:1.2rem">
+              <input id="kc_n_${g}" value="${b.label.replace(/"/g, "&quot;")}" maxlength="24" style="${inp};flex:1">
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+              <input id="kc_t_${g}" type="number" inputmode="numeric" placeholder="Target Rp / bulan" value="${kcTarget(ym, g) || ""}" style="${inp};flex:1">
+              <label style="display:flex;gap:6px;align-items:center;font-size:.78rem;white-space:nowrap"><input id="kc_a_${g}" type="checkbox" ${on ? "checked" : ""} ${locked ? "disabled" : ""} style="width:18px;height:18px;accent-color:var(--mint-700)"> ${locked ? "dipakai" : "aktif"}</label>
+            </div></div>`;
+          })
+          .join("");
+        const el = document.createElement("div");
+        el.id = "kcMgr";
+        el.onclick = (e) => {
+          if (e.target === el) closeKantong();
+        };
+        el.style.cssText =
+          "position:fixed;inset:0;background:rgba(34, 51, 46,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999";
+        el.innerHTML = `<div style="background:#fffdf8;width:100%;max-width:432px;border-radius:26px 26px 0 0;padding:22px 20px 26px;max-height:88vh;overflow:auto">
+          <div style="font:700 1.4rem 'Fraunces',serif">Atur kantong</div>
+          
+          ${rows}
+          <button onclick="kcTambah()" style="width:100%;margin-top:14px;padding:13px;border:1.5px dashed var(--mint-700);border-radius:99px;background:none;color:var(--mint-700);cursor:pointer">+ Kantong baru</button>
+          <button onclick="kcSimpan()" style="width:100%;margin-top:8px;padding:14px;border:0;border-radius:99px;background:var(--mint-700);color:#fff;cursor:pointer">Simpan</button></div>`;
+        document.body.appendChild(el);
+      }
+
+      /* ===== BERANDA BARU: laporan bulan ini, budget berjalan, arus kas ===== */
+      let arusRange = 6;
+      function setArus(n) {
+        arusRange = n;
+        renderHome();
+      }
+      function sumTipe(rows, tipes) {
+        return rows
+          .filter((r) => tipes.includes(r.tipe))
+          .reduce((s, r) => s + Number(r.jml || 0), 0);
+      }
+      function perHari(rows) {
+        const w = [0, 0, 0, 0, 0, 0, 0];
+        rows
+          .filter((r) => r.tipe === "pengeluaran")
+          .forEach((r) => {
+            w[(new Date(r.tanggal + "T00:00:00").getDay() + 6) % 7] += Number(
+              r.jml || 0,
+            );
+          });
+        return w;
+      }
+      function ringkas(n) {
+        n = Math.round(n);
+        return n >= 1e6
+          ? (n / 1e6).toFixed(1).replace(".0", "") + "jt"
+          : n >= 1e3
+            ? Math.round(n / 1e3) + "rb"
+            : String(n);
+      }
+      function renderBerandaCards(rows) {
+        try {
+          return renderBerandaCardsInner(rows);
+        } catch (e) {
+          console.error(e);
+          return "";
+        }
+      }
+      function renderBerandaCardsInner(rows) {
+        const cm = currentMonth || new Date().toISOString().slice(0, 7);
+        const NAMA = ["SEN", "SEL", "RAB", "KAM", "JUM", "SAB", "MIN"];
+        const [y, m] = cm.split("-").map(Number);
+        const dim = new Date(y, m, 0).getDate();
+        const today = new Date();
+        const isNow = today.getFullYear() === y && today.getMonth() + 1 === m;
+        const lewat = isNow ? today.getDate() : dim;
+        const out = sumTipe(rows, ["pengeluaran"]);
+        const inn = sumTipe(rows, ["pemasukan", "pemasukan_tetap"]);
+        const avg = out / Math.max(lewat, 1);
+        const est = avg * dim;
+        const w = perHari(rows),
+          wMax = Math.max(...w, 1);
+        const prevRows = rowsForMonth(prevYmOf(cm));
+        const pw = perHari(prevRows);
+        const top = (a) => (Math.max(...a) ? a.indexOf(Math.max(...a)) : -1);
+        const t1 = top(w),
+          t0 = top(pw);
+        const box = (l, v, c) =>
+          `<div style="flex:1;min-width:46%;padding:12px 0"><div class="eyebrow-x">${l}</div><div style="font:700 1.25rem 'Fraunces',serif;color:${c || "var(--ink)"}">${v}</div></div>`;
+        const laporan = `<div class="daily-card"><div class="card-h">Rapor bulan ini</div>
+          <div style="display:flex;flex-wrap:wrap">${box("Pengeluaran", fmt(out), "var(--coral)")}${box("Pemasukan", fmt(inn), "var(--mint-700)")}${box("Rata-rata / hari", fmt(avg))}${box("Estimasi akhir bulan", fmt(est))}</div>
+          <div class="note-x">Hari tertinggi bulan ini: <b>${t1 < 0 ? "-" : NAMA[t1] + " " + fmt(w[t1])}</b><br>Bulan lalu: <b>${t0 < 0 ? "-" : NAMA[t0] + " " + fmt(pw[t0])}</b></div></div>`;
+        const hari = `<div class="daily-card"><div class="eyebrow-x">Hari apa paling tinggi?</div>
+          <div style="display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px">${w.map((v, i) => `<div style="flex:1;text-align:center;font-size:.66rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><span>${v ? ringkas(v) : 0}</span><i style="display:block;margin:3px 0;min-height:4px;border-radius:5px 5px 0 0;background:${v ? "var(--mint-700)" : "var(--line)"};height:${(v / wMax) * 100}%"></i>${NAMA[i]}</div>`).join("")}</div></div>`;
+        const ks = Object.keys(BUDGET_GROUPS).filter(
+          (g) => !["t", "c", "e"].includes(g) && kantongVisible(g),
+        );
+        const items = ks
+          .map((g) => ({ g, u: sumOutByGroup(rows, g), t: kcTarget(cm, g) }))
+          .filter((x) => x.u || x.t);
+        const berjalan = `<div class="daily-card"><div style="display:flex;justify-content:space-between;align-items:center"><div class="card-h">Budget berjalan</div></div><div class="note-x" style="margin:0 0 6px">Pengeluaran per kantong</div>
+          ${
+            items.length
+              ? items
+                  .map((x) => {
+                    const bg = BUDGET_GROUPS[x.g];
+                    const p = x.t ? Math.min((x.u / x.t) * 100, 100) : 0;
+                    const over = x.t && x.u > x.t;
+                    return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><span>${bg.icon} ${bg.label}</span><b>${fmt(x.u)}${x.t ? " / " + ringkas(x.t) : ""}</b></div><div style="height:6px;border-radius:9px;background:var(--line);margin-top:7px"><i style="display:block;height:100%;width:${x.t ? p : out ? (x.u / out) * 100 : 0}%;background:${over ? "var(--coral)" : "var(--mint-700)"};border-radius:9px"></i></div></div>`;
+                  })
+                  .join("")
+              : '<div class="note-x">Belum ada kantong atau pengeluaran bulan ini.</div>'
+          }
+          <button onclick="openKantong()" style="width:100%;margin-top:14px;padding:14px;border:1.5px solid var(--mint-700);border-radius:14px;background:none;color:var(--mint-700);cursor:pointer;font-family:inherit">Atur kantong &amp; budget ↗</button></div>`;
+        const n = arusRange === 1 ? 1 : arusRange;
+        let ms = [],
+          c = cm;
+        for (let i = 0; i < n; i++) {
+          ms.unshift(c);
+          c = prevYmOf(c);
+        }
+        const ser = ms.map((ym) => {
+          const rr = rowsForMonth(ym);
+          return {
+            ym,
+            i: sumTipe(rr, ["pemasukan", "pemasukan_tetap"]),
+            o: sumTipe(rr, ["pengeluaran"]),
+          };
+        });
+        const mx = Math.max(...ser.map((s) => Math.max(s.i, s.o)), 1);
+        const tab = (v, l) =>
+          `<button onclick="setArus(${v})" style="flex:1;padding:11px;border:0;border-radius:12px;cursor:pointer;background:${arusRange === v ? "var(--mint-700)" : "transparent"};color:${arusRange === v ? "#fff" : "var(--ink)"}">${l}</button>`;
+        const arus = `<div class="daily-card"><div class="card-h">Arus kas</div><div class="note-x" style="margin:0 0 10px">${arusRange === 1 ? "Bulan ini" : arusRange + " bulan terakhir"}</div>
+          <div style="display:flex;gap:4px;background:var(--mint-100);border-radius:14px;padding:4px;margin-bottom:14px">${tab(1, "Bulan ini")}${tab(6, "6 bulan")}${tab(12, "12 bulan")}</div>
+          <div style="display:flex;align-items:flex-end;gap:${n > 6 ? 3 : 10}px;height:130px">${ser.map((s) => `<div style="flex:1;text-align:center;font-size:.6rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="display:flex;align-items:flex-end;gap:2px;height:100%"><i style="flex:1;background:var(--mint-700);min-height:3px;height:${(s.i / mx) * 100}%;border-radius:4px 4px 0 0"></i><i style="flex:1;background:var(--coral);min-height:3px;height:${(s.o / mx) * 100}%;border-radius:4px 4px 0 0"></i></div>${monthLbl(s.ym).slice(0, 3)}</div>`).join("")}</div>
+          <div class="note-x" style="margin-top:10px"><span style="color:var(--mint-700)">■</span> Pemasukan &nbsp; <span style="color:var(--coral)">■</span> Pengeluaran</div></div>`;
+        return laporan + hari + berjalan + arus;
+      }
+
       function renderHome() {
+        updateMonthLabel();
         renderDailyTarget();
         const rows = rowsForMonth(currentMonth);
         const totalIn = rows
@@ -6895,6 +7439,8 @@
         document.getElementById("budgetCards").innerHTML = groupKeys
           .map((g) => cardHtml(g, (g === "k" ? sblTag : "") + carryTag(g)))
           .join("");
+        document.getElementById("budgetCards").innerHTML =
+          renderBerandaCards(rows);
       }
 
       function drawDonutBudget(vals) {
@@ -6910,11 +7456,11 @@
         const legend = document.getElementById("legendBudget");
         ctx.clearRect(0, 0, W, H);
         if (!total) {
-          ctx.fillStyle = "#F1EDFF";
+          ctx.fillStyle = "#e4efea";
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#AAA2B8";
+          ctx.fillStyle = "#8d9994";
           ctx.font = '11px "Plus Jakarta Sans",sans-serif';
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -6968,12 +7514,12 @@
           ctx.fillStyle = "#fff";
           ctx.fill();
           const active = slices.find((s) => s.key === activeKey);
-          ctx.fillStyle = "#272238";
+          ctx.fillStyle = "#22332e";
           ctx.font = 'bold 13px "DM Mono",monospace';
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(active ? fmt(active.v) : fmt(total), cx, cy - 7);
-          ctx.fillStyle = "#AAA2B8";
+          ctx.fillStyle = "#8d9994";
           ctx.font = '9px "Plus Jakarta Sans",sans-serif';
           ctx.fillText(active ? active.name : "Pemasukan", cx, cy + 10);
         }
@@ -7089,7 +7635,7 @@
         if (!currentMonth) {
           dailyBudgetGeo = null;
           if (hintEl) hintEl.innerHTML = "";
-          sumEl.innerHTML = `<div class="daily-note">Pilih satu bulan dulu untuk melihat grafik harian.</div>`;
+          sumEl.innerHTML = "";
           cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
           return;
         }
@@ -7132,19 +7678,16 @@
             else segs.push({ from: x.d, to: x.d, batas: x.batas });
           });
           const bln = shortDate(currentMonth + "-01").replace(/^\d+\s/, "");
-          const tapTxt = `<div style="color:var(--ink-3)">👆 Ketuk batang untuk lihat rinciannya</div>`;
-          hintEl.innerHTML =
-            tapTxt +
-            (segs.some((g) => g.batas > 0)
-              ? "🟡 Batas harian (sesuai Target Hari Ini): " +
-                segs
-                  .filter((g) => g.batas > 0)
-                  .map(
-                    (g) =>
-                      `<b class="num">${g.from === g.to ? g.from : g.from + "–" + g.to} ${bln}: ${fmt(g.batas)}</b>`,
-                  )
-                  .join(" · ")
-              : "");
+          hintEl.innerHTML = segs.some((g) => g.batas > 0)
+            ? "🟡 Batas harian (sesuai Target Hari Ini): " +
+              segs
+                .filter((g) => g.batas > 0)
+                .map(
+                  (g) =>
+                    `<b class="num">${g.from === g.to ? g.from : g.from + "–" + g.to} ${bln}: ${fmt(g.batas)}</b>`,
+                )
+                .join(" · ")
+            : "";
         }
 
         // ---------- canvas ----------
@@ -7181,7 +7724,7 @@
             ? days.findIndex((x) => x.tgl === dailyBudgetSel)
             : -1;
           if (si >= 0) {
-            ctx.fillStyle = "rgba(109,93,252,.12)";
+            ctx.fillStyle = "rgba(71, 137, 122,.12)";
             ctx.fillRect(padL + slot * si, padT, slot, chartH);
           }
           // grid + sumbu Y (3 tick)
@@ -7191,12 +7734,12 @@
             const v = (mx / 2) * i,
               y = yOf(v);
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(39,34,56,.08)";
+            ctx.strokeStyle = "rgba(34, 51, 46,.08)";
             ctx.lineWidth = 1;
             ctx.moveTo(padL, y);
             ctx.lineTo(W - padR, y);
             ctx.stroke();
-            ctx.fillStyle = "#AAA2B8";
+            ctx.fillStyle = "#8d9994";
             ctx.fillText(lbl(v), padL - 5, y);
           }
           // batang
@@ -7205,15 +7748,15 @@
             const cx = padL + slot * i + slot / 2;
             const y = yOf(x.used);
             ctx.fillStyle = x.over
-              ? "#FF7A8A"
+              ? "#c9695a"
               : x.batas > 0
-                ? "#8B7CF6"
-                : "#DDD6FE";
+                ? "#47897a"
+                : "#cbe0d8";
             ctx.fillRect(cx - barW / 2, y, barW, padT + chartH - y);
           });
           // garis batas bertingkat: tiap hari mengikuti targetForDate()
           ctx.beginPath();
-          ctx.strokeStyle = "#F4B860";
+          ctx.strokeStyle = "#d3a15f";
           ctx.lineWidth = 1.8;
           ctx.setLineDash([4, 3]);
           let pen = false;
@@ -7234,7 +7777,7 @@
           // angka batas di awal tiap rentang (kelihatan kalau batas berubah)
           ctx.textAlign = "left";
           ctx.textBaseline = "bottom";
-          ctx.fillStyle = "#C98A1B";
+          ctx.fillStyle = "#d3a15f";
           days.forEach((x, i) => {
             const prev = days[i - 1];
             if (x.batas > 0 && (!prev || prev.batas !== x.batas))
@@ -7245,7 +7788,7 @@
           ctx.textBaseline = "top";
           days.forEach((x, i) => {
             if (x.d === 1 || x.d % 5 === 0) {
-              ctx.fillStyle = "#AAA2B8";
+              ctx.fillStyle = "#8d9994";
               ctx.fillText(
                 String(x.d),
                 padL + slot * i + slot / 2,
@@ -7303,7 +7846,7 @@
 
         // ---------- ringkasan ----------
         if (!dailyTarget.enabled || !days.some((x) => x.batas > 0)) {
-          sumEl.innerHTML = `<div class="daily-note" style="margin-top:10px">🎯 Atur target harian dulu supaya hari yang boros bisa ditandai. <button class="daily-cta" style="margin-top:6px" onclick="openTargetModal()">Atur Target</button></div>`;
+          sumEl.innerHTML = `<div class="daily-note" style="margin-top:10px;text-align:center"><button class="daily-cta" onclick="openTargetModal()">Atur Target</button></div>`;
           return;
         }
         const overDays = days.filter((x) => x.over);
@@ -7361,12 +7904,7 @@
         }
         const rows = rowsForMonth(currentMonth);
         const inc = rows
-          .filter(
-            (r) =>
-              r.tipe === "pemasukan" ||
-              r.tipe === "pemasukan_tetap" ||
-              r.tipe === "saldo_bulan_lalu",
-          )
+          .filter((r) => r.tipe === "pemasukan" || r.tipe === "pemasukan_tetap")
           .reduce((s, r) => s + r.jml, 0);
         const out = rows
           .filter((r) => r.tipe === "pengeluaran")
@@ -7397,8 +7935,8 @@
           x1 = cx - totalBarW / 2,
           x2 = x1 + barW + gap;
         const mx = Math.max(inc, out, 1);
-        const MINT = "#8B7CF6",
-          CORAL = "#FF7A8A";
+        const MINT = "#47897a",
+          CORAL = "#c9695a";
 
         let prog = 0;
         if (barAnim) cancelAnimationFrame(barAnim);
@@ -7426,12 +7964,12 @@
             const val = (mx / steps) * i;
             const y = padT + chartH - (val / mx) * chartH;
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(21,48,44,.08)";
+            ctx.strokeStyle = "rgba(34, 51, 46,.08)";
             ctx.lineWidth = 1;
             ctx.moveTo(padX - 6, y);
             ctx.lineTo(W - padX + 6, y);
             ctx.stroke();
-            ctx.fillStyle = "#AAA2B8";
+            ctx.fillStyle = "#8d9994";
             const lbl =
               val >= 1000000
                 ? (val / 1000000).toFixed(1) + "jt"
@@ -7448,12 +7986,12 @@
           const hIn = (inc / mx) * chartH * ease,
             hOut = (out / mx) * chartH * ease,
             baseY = padT + chartH;
-          ctx.shadowColor = "rgba(139,124,246,.25)";
+          ctx.shadowColor = "rgba(71, 137, 122,.25)";
           ctx.shadowBlur = 10;
           roundRect(x1, baseY - hIn, barW, hIn, 8);
           ctx.fillStyle = MINT;
           ctx.fill();
-          ctx.shadowColor = "rgba(255,122,138,.22)";
+          ctx.shadowColor = "rgba(201, 105, 90,.22)";
           roundRect(x2, baseY - hOut, barW, hOut, 8);
           ctx.fillStyle = CORAL;
           ctx.fill();
@@ -7506,13 +8044,13 @@
             mx2 >= x2 && mx2 <= x2 + barW && my >= baseY - hOut && my <= baseY;
           if (inBox) {
             tooltip.style.display = "block";
-            tooltip.textContent = "💜 Pemasukan: " + fmt(inc);
+            tooltip.textContent = "💰 Pemasukan: " + fmt(inc);
             tooltip.style.left = x1 + barW / 2 - tooltip.offsetWidth / 2 + "px";
             tooltip.style.top = baseY - hIn - 34 + "px";
             cv.style.cursor = "pointer";
           } else if (outBox) {
             tooltip.style.display = "block";
-            tooltip.textContent = "🌸 Pengeluaran: " + fmt(out);
+            tooltip.textContent = "💸 Pengeluaran: " + fmt(out);
             tooltip.style.left = x2 + barW / 2 - tooltip.offsetWidth / 2 + "px";
             tooltip.style.top = baseY - hOut - 34 + "px";
             cv.style.cursor = "pointer";
@@ -7536,7 +8074,7 @@
           const outBox =
             mx2 >= x2 && mx2 <= x2 + barW && my >= baseY - hOut && my <= baseY;
           if (inBox) showToast("💜 Total pemasukan: " + fmt(inc));
-          else if (outBox) showToast("🌸 Total pengeluaran: " + fmt(out));
+          else if (outBox) showToast("🌿 Total pengeluaran: " + fmt(out));
         };
         cv.ontouchstart = (e) => {
           const t = e.touches && e.touches[0];
@@ -7554,7 +8092,7 @@
           ? `<div class="ratio-note" style="color:var(--mint-700)">💰 Termasuk ${fmt(outCelengan)} dari saldo Celengan (bukan dari pemasukan bulan ini)</div>`
           : "";
         document.getElementById("ratioWrap").innerHTML = `
-      <div class="ratio-lbl"><span>💜 ${pI}% — ${fmt(inc)}</span><span>${fmt(out)} — ${pO}% 🌸</span></div>
+      <div class="ratio-lbl"><span>💜 ${pI}% — ${fmt(inc)}</span><span>${fmt(out)} — ${pO}% 🌿</span></div>
       <div class="ratio-track" onclick="showToast('${inc >= out ? "✅ Surplus " + fmt(inc - out) : "⚠️ Defisit " + fmt(out - inc)}')"><div class="ratio-in" style="width:${pI}%"></div><div class="ratio-out" style="width:${pO}%"></div></div>
       <div class="ratio-note">${inc >= out ? "✅ Surplus " + fmt(inc - out) : "⚠️ Defisit " + fmt(out - inc) + " — pengeluaran melebihi pemasukan"}</div>
       ${celenganNote}`;
@@ -7574,10 +8112,7 @@
           const rows = rowsForMonth(ym);
           const inc = rows
             .filter(
-              (r) =>
-                r.tipe === "pemasukan" ||
-                r.tipe === "pemasukan_tetap" ||
-                r.tipe === "saldo_bulan_lalu",
+              (r) => r.tipe === "pemasukan" || r.tipe === "pemasukan_tetap",
             )
             .reduce((s, r) => s + Number(r.jml || 0), 0);
           const out = rows
@@ -7606,8 +8141,8 @@
         const chartH = H - padT - padB,
           chartW = W - padX * 2;
         const mx = Math.max(1, ...months.map((mo) => Math.max(mo.inc, mo.out)));
-        const MINT = "#8B7CF6",
-          CORAL = "#FF7A8A";
+        const MINT = "#47897a",
+          CORAL = "#c9695a";
         const stepX = chartW / 11;
         const xOf = (i) => padX + stepX * i;
         const yOf = (v) => padT + chartH - (v / mx) * chartH;
@@ -7625,12 +8160,12 @@
             const val = (mx / steps) * i;
             const y = padT + chartH - (val / mx) * chartH;
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(21,48,44,.08)";
+            ctx.strokeStyle = "rgba(34, 51, 46,.08)";
             ctx.lineWidth = 1;
             ctx.moveTo(padX - 6, y);
             ctx.lineTo(W - padX + 20, y);
             ctx.stroke();
-            ctx.fillStyle = "#AAA2B8";
+            ctx.fillStyle = "#8d9994";
             const lbl =
               val >= 1000000
                 ? (val / 1000000).toFixed(1) + "jt"
@@ -7642,10 +8177,10 @@
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
           ctx.font = '9px "Plus Jakarta Sans",sans-serif';
-          ctx.fillStyle = "#AAA2B8";
+          ctx.fillStyle = "#8d9994";
           months.forEach((mo, i) => {
             const isCur = mo.ym === currentMonth;
-            ctx.fillStyle = isCur ? "#8B7CF6" : "#AAA2B8";
+            ctx.fillStyle = isCur ? "#47897a" : "#8d9994";
             ctx.font = isCur
               ? 'bold 9px "Plus Jakarta Sans",sans-serif'
               : '9px "Plus Jakarta Sans",sans-serif';
@@ -7699,7 +8234,7 @@
         function drawHoverMarker(i) {
           const x = xOf(i);
           ctx.beginPath();
-          ctx.strokeStyle = "rgba(139,124,246,.35)";
+          ctx.strokeStyle = "rgba(71, 137, 122,.35)";
           ctx.lineWidth = 1.5;
           ctx.setLineDash([3, 3]);
           ctx.moveTo(x, padT);
@@ -7722,7 +8257,7 @@
           drawHoverMarker(i);
           const selisih = mo.inc - mo.out;
           tooltip.style.display = "block";
-          tooltip.innerHTML = `<b>${BLN[mo.m - 1]} ${year}</b><br>💜 ${fmt(mo.inc)}<br>🌸 ${fmt(mo.out)}<br>${selisih >= 0 ? "✅ +" + fmt(selisih) : "⚠️ " + fmt(selisih)}`;
+          tooltip.innerHTML = `<b>${BLN[mo.m - 1]} ${year}</b><br>💜 ${fmt(mo.inc)}<br>🌿 ${fmt(mo.out)}<br>${selisih >= 0 ? "✅ +" + fmt(selisih) : "⚠️ " + fmt(selisih)}`;
           const x = xOf(i);
           let left = x - tooltip.offsetWidth / 2;
           left = Math.max(0, Math.min(left, W - (tooltip.offsetWidth || 0)));
@@ -7784,18 +8319,18 @@
       }
 
       const BUDGET_GROUP_COLORS = {
-        d: "#3fb67a",
-        k: "#ff7a8a",
-        r: "#67b7dc",
-        l: "#7fc8a9",
-        w: "#d66ba0",
-        q: "#4f8cff",
-        p: "#ffb3c7",
-        u: "#c79a5b",
-        t: "#8b7cf6",
-        c: "#f4b860",
-        h: "#f08a5d",
-        e: "#d9a441",
+        d: "#4f9674",
+        k: "#c9695a",
+        r: "#6f98ac",
+        l: "#7fb0a1",
+        w: "#a96f86",
+        q: "#6f98ac",
+        p: "#de9080",
+        u: "#d3a15f",
+        t: "#47897a",
+        c: "#d3a15f",
+        h: "#de9080",
+        e: "#d3a15f",
       };
 
       function drawSpendDonut(activeKey = null) {
@@ -7869,7 +8404,7 @@
           ctx.fillStyle = "#fff";
           ctx.fill();
           const activeSlice = slices.find((s) => s.key === active);
-          ctx.fillStyle = "#272238";
+          ctx.fillStyle = "#22332e";
           ctx.font = 'bold 12px "DM Mono",monospace';
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -7878,7 +8413,7 @@
             cx,
             cy - 6,
           );
-          ctx.fillStyle = "#AAA2B8";
+          ctx.fillStyle = "#8d9994";
           ctx.font = '9px "Plus Jakarta Sans",sans-serif';
           ctx.fillText(
             activeSlice ? activeSlice.name : "Total Keluar",
@@ -8000,13 +8535,7 @@
 
         for (const bln of allBulan) {
           const rows = rowsForMonth(bln);
-          const hasFinancialData = rows.some(
-            (r) =>
-              r.tipe === "pemasukan" ||
-              r.tipe === "pemasukan_tetap" ||
-              r.tipe === "saldo_bulan_lalu",
-          );
-          if (!hasFinancialData) continue;
+          if (!rows.length) continue;
 
           const stats = {
             t: walletStatsForGroup(rows, "t"),
@@ -8094,10 +8623,12 @@
       function renderPiggy() {
         const { totalT, totalC, totalH, totalE, detail } = hitungCelengan();
         document.getElementById("celenganGrid").innerHTML = `
-      <div class="cel-box t" onclick="toggleCelTable();showToast('🏦 Sisa Tabungan saat ini: ${fmt(totalT)}')"><div class="cel-icon">🏦</div><div><div class="cel-label">Sisa Tabungan</div><div class="cel-sub">Saldo terkini · ketuk lihat tabel</div><div class="cel-val">${fmt(totalT)}</div></div></div>
-      <div class="cel-box c" onclick="toggleCelTable();showToast('🛡️ Dana Darurat saat ini: ${fmt(totalC)}')"><div class="cel-icon">🛡️</div><div><div class="cel-label">Dana Darurat</div><div class="cel-sub">Saldo terkini · ketuk lihat tabel</div><div class="cel-val">${fmt(totalC)}</div></div></div>
-      <div class="cel-box h" onclick="toggleCelTable();showToast('🧰 Dana Insidental saat ini: ${fmt(totalH)}')"><div class="cel-icon">🧰</div><div><div class="cel-label">Dana Insidental</div><div class="cel-sub">Saldo terkini · ketuk lihat tabel</div><div class="cel-val">${fmt(totalH)}</div></div></div>
-      <div class="cel-box e" onclick="toggleCelTable();showToast('🪙 Investasi saat ini: ${fmt(totalE)}')"><div class="cel-icon">🪙</div><div><div class="cel-label">Investasi</div><div class="cel-sub">Saldo terkini · ketuk lihat tabel</div><div class="cel-val">${fmt(totalE)}</div></div></div>`;
+      <div class="cel-box t" onclick="toggleCelTable();showToast('🏦 Tabungan saat ini: ${fmt(totalT)}')"><div class="cel-icon">🏦</div><div><div class="cel-label">Tabungan</div><div class="cel-val">${fmt(totalT)}</div></div></div>
+      <div class="cel-box c" onclick="toggleCelTable();showToast('🛡️ Dana Darurat saat ini: ${fmt(totalC)}')"><div class="cel-icon">🛡️</div><div><div class="cel-label">Dana Darurat</div><div class="cel-val">${fmt(totalC)}</div></div></div>
+      <div class="cel-box e" onclick="toggleCelTable();showToast('🪙 Investasi saat ini: ${fmt(totalE)}')"><div class="cel-icon">🪙</div><div><div class="cel-label">Investasi</div><div class="cel-val">${fmt(totalE)}</div></div></div>`;
+        if (totalH > 0)
+          document.getElementById("celenganGrid").innerHTML +=
+            `<div class="cel-box c"><div class="cel-icon">🧰</div><div><div class="cel-label">Dana Insidental</div><div class="cel-val">${fmt(totalH)}</div></div></div>`;
         const tbody = document.getElementById("celenganTbody"),
           empty = document.getElementById("celenganEmpty");
         if (!detail.length) {
@@ -8111,9 +8642,9 @@
         <tr>
           <td style="color:var(--ink-3); white-space:nowrap;">${monthLbl(d.bln)}</td>
           <td style="white-space:nowrap; color:${d.sisaT > 0 ? "var(--mint-700)" : "var(--ink-3)"}">${d.sisaT > 0 ? "+" + fmt(d.sisaT) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankT)} · 💵 ${fmt(d.cashT)}${d.outT > 0 ? ` · terpakai ${fmt(d.outT)}` : ""})</span></td>
-          <td style="white-space:nowrap; color:${d.sisaC > 0 ? "#c98a1c" : "var(--ink-3)"}">${d.sisaC > 0 ? "+" + fmt(d.sisaC) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankC)} · 💵 ${fmt(d.cashC)}${d.outC > 0 ? ` · terpakai ${fmt(d.outC)}` : ""})</span></td>
-          <td style="white-space:nowrap; color:${d.sisaH > 0 ? "#7b5fc4" : "var(--ink-3)"}">${d.sisaH > 0 ? "+" + fmt(d.sisaH) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankH)} · 💵 ${fmt(d.cashH)}${d.outH > 0 ? ` · terpakai ${fmt(d.outH)}` : ""})</span></td>
-          <td style="white-space:nowrap; color:${d.sisaE > 0 ? "#b7791f" : "var(--ink-3)"}">${d.sisaE > 0 ? "+" + fmt(d.sisaE) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankE)} · 💵 ${fmt(d.cashE)}${d.outE > 0 ? ` · terpakai ${fmt(d.outE)}` : ""})</span></td>
+          <td style="white-space:nowrap; color:${d.sisaC > 0 ? "#d3a15f" : "var(--ink-3)"}">${d.sisaC > 0 ? "+" + fmt(d.sisaC) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankC)} · 💵 ${fmt(d.cashC)}${d.outC > 0 ? ` · terpakai ${fmt(d.outC)}` : ""})</span></td>
+          <td style="white-space:nowrap; color:${d.sisaH > 0 ? "#7d76a8" : "var(--ink-3)"}">${d.sisaH > 0 ? "+" + fmt(d.sisaH) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankH)} · 💵 ${fmt(d.cashH)}${d.outH > 0 ? ` · terpakai ${fmt(d.outH)}` : ""})</span></td>
+          <td style="white-space:nowrap; color:${d.sisaE > 0 ? "#8f6326" : "var(--ink-3)"}">${d.sisaE > 0 ? "+" + fmt(d.sisaE) : fmt(0)}<span style="font-size:.6rem;color:var(--ink-3)"> (🏦 ${fmt(d.bankE)} · 💵 ${fmt(d.cashE)}${d.outE > 0 ? ` · terpakai ${fmt(d.outE)}` : ""})</span></td>
         </tr>`,
             )
             .join("");
@@ -8153,7 +8684,7 @@
             const group =
               r.budgetGroup || groupOfKategori(r.kategori || "Kebutuhan");
 
-            let badgeLabel = "🌸 Pengeluaran";
+            let badgeLabel = "💸 Pengeluaran";
             let badgeClass = "pengeluaran";
             let amtClass = "neg";
             let sign = "-";
@@ -8196,7 +8727,7 @@
               sign = "+";
               methodInfo = "🏦 Masuk ke bagian Bank";
             } else if (r.tipe === "pemasukan") {
-              badgeLabel = "💜 Pemasukan";
+              badgeLabel = "💰 Pemasukan";
               badgeClass = "pemasukan";
               amtClass = "pos";
               sign = "+";
@@ -8676,15 +9207,15 @@
           const svg =
             "data:image/svg+xml," +
             encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#6d5dfc"/><text x="256" y="350" font-size="300" text-anchor="middle">🎯</text></svg>',
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#2f6b5e"/><text x="256" y="350" font-size="300" text-anchor="middle">🎯</text></svg>',
             );
           const manifest = {
             name: "Target Harian DOMVRYN",
             short_name: "Target Harian",
             start_url: location.href,
             display: "standalone",
-            background_color: "#2f2748",
-            theme_color: "#6d5dfc",
+            background_color: "#22332e",
+            theme_color: "#2f6b5e",
             icons: [
               {
                 src: svg,
