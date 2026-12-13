@@ -2631,65 +2631,95 @@
         color: var(--ink-3);
       }
 
-      /* ===== Tema gradasi aesthetic ===== */
+      /* ===== Tema aurora ===== */
       :root {
-        --mint-700: #2f7a80;
-        --mint-500: #4a9ba0;
-        --mint-400: #86c3c0;
-        --mint-200: #d3e8ee;
-        --mint-100: #e8f1f8;
+        --mint-900: #241f4a;
+        --mint-700: #6d5bd0;
+        --mint-500: #8f7cf0;
+        --mint-400: #b3a5f7;
+        --mint-200: #ddd4fb;
+        --mint-100: #efeafd;
+        --mint-50: #f8f5ff;
+        --coral: #ef6a8a;
+        --coral-soft: #fde6ec;
+        --gold: #f2a65a;
+        --gold-soft: #fff0dc;
+        --sky: #4fb3e8;
+        --sky-soft: #e3f3fc;
+        --ink: #2a2650;
+        --ink-2: #6c6892;
+        --ink-3: #9a97b8;
+        --line: rgba(109, 91, 208, 0.12);
+        --card-bg: #ffffff;
+        --shadow-card: 0 8px 24px rgba(109, 91, 208, 0.1);
         --grad-main: linear-gradient(
           135deg,
-          #2f7a80 0%,
-          #5a9fc2 55%,
-          #9a8de0 100%
+          #6d5bd0 0%,
+          #9a6df0 50%,
+          #f27ab0 100%
         );
-        --grad-soft: linear-gradient(
-          135deg,
-          #e6f4f1 0%,
-          #ebeafa 55%,
-          #fbeaf0 100%
-        );
-        --card-bg: #fffdfb;
+        --grad-cool: linear-gradient(135deg, #4fb3e8, #7c6df0);
       }
       html,
       body {
-        background: linear-gradient(
-          160deg,
-          #1f3a44,
-          #2f3b6b 60%,
-          #4a3a6b
-        ) !important;
+        background: #241f4a !important;
       }
       .app-shell {
         background: linear-gradient(
-          170deg,
-          #eaf6f2 0%,
-          #eeeafb 48%,
-          #fdeef0 100%
+          175deg,
+          #f3efff 0%,
+          #fbeef6 55%,
+          #fff3ea 100%
         ) !important;
       }
+      .topbar {
+        background: linear-gradient(
+          135deg,
+          #5b49c4 0%,
+          #8a63ea 55%,
+          #f27ab0 120%
+        ) !important;
+        border-radius: 0 0 26px 26px;
+        box-shadow: 0 10px 26px rgba(109, 91, 208, 0.28);
+      }
+      .bottom-nav {
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(109, 91, 208, 0.25) !important;
+      }
+      .nav-btn.active {
+        color: #6d5bd0 !important;
+        background: linear-gradient(135deg, #efeafd, #fde8f1) !important;
+      }
+      .section-title {
+        color: #8a63ea !important;
+      }
+      .card,
+      .donut-block,
       .daily-card {
         background: linear-gradient(
-          145deg,
+          150deg,
           #ffffff 0%,
-          #f3f7fc 60%,
-          #f8f1fb 100%
+          #f8f4ff 100%
         ) !important;
-        border-color: rgba(154, 141, 224, 0.18) !important;
-        box-shadow: 0 8px 24px rgba(74, 80, 140, 0.1) !important;
+        border: 1px solid rgba(154, 109, 240, 0.16) !important;
+        box-shadow: 0 8px 24px rgba(109, 91, 208, 0.1) !important;
       }
       .cel-box.t {
-        background: linear-gradient(135deg, #d9f0ec, #f0f4ff) !important;
-        border-color: #c4e3de !important;
+        background: linear-gradient(135deg, #d9f7ef, #eaf0ff) !important;
+        border-color: #bfeadc !important;
       }
       .cel-box.c {
-        background: linear-gradient(135deg, #fdeccf, #fdeef0) !important;
-        border-color: #f2d6b4 !important;
+        background: linear-gradient(135deg, #ffe9d2, #ffe3ec) !important;
+        border-color: #f8cfb0 !important;
       }
       .cel-box.e {
-        background: linear-gradient(135deg, #e5e0fb, #fbeaf5) !important;
-        border-color: #d6cff2 !important;
+        background: linear-gradient(135deg, #ece0ff, #ffe1f4) !important;
+        border-color: #dccbf8 !important;
+      }
+      .cel-box.h {
+        background: linear-gradient(135deg, #e3f3fc, #eee8ff) !important;
+        border-color: #cfe4f5 !important;
       }
       .fab,
       .nav-fab,
@@ -2703,24 +2733,30 @@
         background: var(--grad-main) !important;
         color: #fff !important;
         border: 0 !important;
-        box-shadow: 0 8px 20px rgba(90, 100, 190, 0.28) !important;
+        box-shadow: 0 10px 22px rgba(138, 99, 234, 0.35) !important;
       }
       .bx:hover,
       .bx[aria-expanded="true"],
       .bx-panel {
-        background: rgba(154, 141, 224, 0.12) !important;
-      }
-      .bx-row i[style*="mint-700"],
-      .bx-col i[style*="mint-700"] {
-        background: linear-gradient(180deg, #5a9fc2, #2f7a80) !important;
+        background: rgba(154, 109, 240, 0.1) !important;
       }
       .bx-row i[style*="mint-700"] {
         background: linear-gradient(
           90deg,
-          #2f7a80,
-          #5a9fc2,
-          #9a8de0
+          #6d5bd0,
+          #9a6df0,
+          #f27ab0
         ) !important;
+      }
+      .bx-col i[style*="mint-700"] {
+        background: linear-gradient(180deg, #9a6df0, #6d5bd0) !important;
+      }
+      .bx-col i[style*="coral"],
+      .bx-row i[style*="coral"] {
+        background: linear-gradient(180deg, #ff9db5, #ef6a8a) !important;
+      }
+      .kc-track {
+        background: #ddd8ee;
       }
       #hintTransfer,
       #hintDL {
@@ -7295,12 +7331,12 @@
       const KC_FIXED = ["d", "t", "c", "e"];
       const KC_LEGACY = ["k", "r", "l", "w", "q", "p", "u"];
       const KC_COLORS = [
-        "#47897a",
-        "#a96f86",
-        "#b8c77a",
-        "#7d76a8",
-        "#d3a15f",
-        "#6f98ac",
+        "#7c6df0",
+        "#f2788f",
+        "#3fc1a5",
+        "#f5b95f",
+        "#4fb3e8",
+        "#e38be0",
       ];
       function kcLoad() {
         const base = { custom: [], on: {}, ren: {}, target: {} };
@@ -7524,6 +7560,22 @@
         el.setAttribute("aria-expanded", String(open));
         card.classList.toggle("picking", open);
       }
+      function bxSaldo(g, rows, a, u) {
+        const ws = walletStatsForGroup(rows, g);
+        const sisa = a - u;
+        const line = (l, v, c) =>
+          `<div class="bx-line"><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v < 0 ? "-" : ""}${fmt(Math.abs(v))}</b></div>`;
+        return (
+          line("🏦 Saldo Bank", ws.bank) +
+          line("💵 Saldo Cash", ws.cash) +
+          line("Total saldo", ws.bank + ws.cash, "var(--mint-700)") +
+          line(
+            "Sisa budget",
+            sisa,
+            sisa < 0 ? "var(--coral)" : "var(--mint-700)",
+          )
+        );
+      }
       function bxRows(list) {
         if (!list.length)
           return '<div class="bx-line"><span>Kosong</span></div>';
@@ -7618,7 +7670,7 @@
                           : 0;
                     const sisa = x.a - x.u;
                     const over = sisa < 0;
-                    return `<button class="bx bx-row" aria-expanded="false" onclick="bx(this,'bxB${x.g}')"><div style="display:flex;justify-content:space-between;gap:8px"><span>${bg.icon} ${bg.label}</span><b>${fmt(x.a)}</b></div><div style="height:6px;border-radius:9px;background:var(--line);margin-top:7px"><i style="display:block;height:100%;width:${p}%;background:${over ? "var(--coral)" : "var(--mint-700)"};border-radius:9px"></i></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:.66rem;color:var(--ink-2)"><span>Terpakai ${fmt(x.u)}</span><span style="color:${over ? "var(--coral)" : "var(--mint-700)"}">${over ? "Lebih" : "Tersisa"} ${fmt(Math.abs(sisa))}</span></div></button><div class="bx-panel" id="bxB${x.g}">${bxRows(keluar.filter((r) => !r.dariCelengan && groupOfExpense(r) === x.g))}</div>`;
+                    return `<button class="bx bx-row" aria-expanded="false" onclick="bx(this,'bxB${x.g}')"><div style="display:flex;justify-content:space-between;gap:8px"><span>${bg.icon} ${bg.label}</span><b>${fmt(x.a)}</b></div><div style="height:6px;border-radius:9px;background:var(--line);margin-top:7px"><i style="display:block;height:100%;width:${p}%;background:${over ? "var(--coral)" : "var(--mint-700)"};border-radius:9px"></i></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:.66rem;color:var(--ink-2)"><span>Terpakai ${fmt(x.u)}</span><span style="color:${over ? "var(--coral)" : "var(--mint-700)"}">${over ? "Lebih" : "Tersisa"} ${fmt(Math.abs(sisa))}</span></div></button><div class="bx-panel" id="bxB${x.g}">${bxSaldo(x.g, rows, x.a, x.u)}</div>`;
                   })
                   .join("")
               : ""
@@ -8631,18 +8683,18 @@
       }
 
       const BUDGET_GROUP_COLORS = {
-        d: "#4f9674",
-        k: "#c9695a",
-        r: "#6f98ac",
-        l: "#7fb0a1",
-        w: "#a96f86",
-        q: "#6f98ac",
-        p: "#de9080",
-        u: "#d3a15f",
-        t: "#47897a",
-        c: "#d3a15f",
-        h: "#de9080",
-        e: "#d3a15f",
+        d: "#7c6df0",
+        k: "#f2788f",
+        r: "#4fb3e8",
+        l: "#5fd0c0",
+        w: "#f59fc0",
+        q: "#6a8cff",
+        p: "#ff9d7a",
+        u: "#f5b95f",
+        t: "#3fc1a5",
+        c: "#f5a35f",
+        h: "#b58af0",
+        e: "#e38be0",
       };
 
       function drawSpendDonut(activeKey = null) {
