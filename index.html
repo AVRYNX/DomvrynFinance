@@ -7562,18 +7562,12 @@
       }
       function bxSaldo(g, rows, a, u) {
         const ws = walletStatsForGroup(rows, g);
-        const sisa = a - u;
         const line = (l, v, c) =>
           `<div class="bx-line"><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v < 0 ? "-" : ""}${fmt(Math.abs(v))}</b></div>`;
         return (
           line("🏦 Saldo Bank", ws.bank) +
           line("💵 Saldo Cash", ws.cash) +
-          line("Total saldo", ws.bank + ws.cash, "var(--mint-700)") +
-          line(
-            "Sisa budget",
-            sisa,
-            sisa < 0 ? "var(--coral)" : "var(--mint-700)",
-          )
+          line("Total saldo", ws.bank + ws.cash, "var(--mint-700)")
         );
       }
       function bxRows(list) {
