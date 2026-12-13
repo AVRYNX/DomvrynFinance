@@ -2542,6 +2542,94 @@
       .sheet {
         background: var(--card-bg) !important;
       }
+      .bx {
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-align: left;
+        border-radius: 10px;
+        transition:
+          background 0.15s,
+          opacity 0.2s,
+          transform 0.1s;
+      }
+      .bx:hover {
+        background: var(--mint-100);
+      }
+      .bx:active {
+        transform: scale(0.96);
+      }
+      .bx[aria-expanded="true"] {
+        background: var(--mint-100);
+      }
+      .bx-box {
+        flex: 1;
+        min-width: 46%;
+        padding: 12px 6px;
+      }
+      .bx-row {
+        display: block;
+        width: 100%;
+        padding: 10px 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bx-col {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: stretch;
+        text-align: center;
+        font-size: 0.62rem;
+        padding: 0;
+      }
+      .bx-col i {
+        transform-origin: bottom;
+        animation: bxGrow 0.6s ease both;
+      }
+      @keyframes bxGrow {
+        from {
+          transform: scaleY(0);
+        }
+      }
+      .picking .bx-col[aria-expanded="false"] {
+        opacity: 0.4;
+      }
+      .bx-panel {
+        display: none;
+        margin-top: 10px;
+        padding: 8px 12px;
+        background: var(--mint-100);
+        border-radius: 14px;
+        max-height: 220px;
+        overflow-y: auto;
+        font-size: 0.72rem;
+      }
+      .bx-panel.on {
+        display: block;
+        animation: fadeUp 0.22s ease;
+      }
+      .bx-line,
+      .bx-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+      }
+      .bx-head {
+        font-weight: 700;
+        border-bottom: 1px solid var(--line);
+      }
+      .bx-line small {
+        display: block;
+        font-size: 0.6rem;
+        color: var(--ink-3);
+      }
     </style>
   </head>
   <body>
@@ -7267,6 +7355,31 @@
             ? Math.round(n / 1e3) + "rb"
             : String(n);
       }
+      // ketuk untuk buka rincian, ketuk lagi untuk tutup
+      function bx(el, id) {
+        const card = el.closest(".daily-card");
+        const panel = document.getElementById(id);
+        const open = !panel.classList.contains("on");
+        card
+          .querySelectorAll(".bx-panel")
+          .forEach((p) => p.classList.remove("on"));
+        card
+          .querySelectorAll(".bx")
+          .forEach((b) => b.setAttribute("aria-expanded", "false"));
+        panel.classList.toggle("on", open);
+        el.setAttribute("aria-expanded", String(open));
+        card.classList.toggle("picking", open);
+      }
+      function bxRows(list) {
+        if (!list.length)
+          return '<div class="bx-line"><span>Kosong</span></div>';
+        return sortRowsNewestFirst(list)
+          .map(
+            (r) =>
+              `<div class="bx-line"><span>${escapeHtml(r.ket || "-")}<small>${fmtDate(r.tanggal)}</small></span><b>${fmt(r.jml)}</b></div>`,
+          )
+          .join("");
+      }
       function renderBerandaCards(rows) {
         try {
           return renderBerandaCardsInner(rows);
@@ -7294,13 +7407,18 @@
         const top = (a) => (Math.max(...a) ? a.indexOf(Math.max(...a)) : -1);
         const t1 = top(w),
           t0 = top(pw);
-        const box = (l, v, c) =>
-          `<div style="flex:1;min-width:46%;padding:12px 0"><div class="eyebrow-x">${l}</div><div style="font:700 1.25rem 'Fraunces',serif;color:${c || "var(--ink)"}">${v}</div></div>`;
+        const box = (l, v, c, id) =>
+          `<${id ? `button class="bx bx-box" aria-expanded="false" onclick="bx(this,'${id}')"` : 'div class="bx-box"'}><div class="eyebrow-x">${l}</div><div style="font:700 1.25rem 'Fraunces',serif;color:${c || "var(--ink)"}">${v}</div></${id ? "button" : "div"}>`;
+        const keluar = rows.filter((r) => r.tipe === "pengeluaran");
+        const masuk = rows.filter((r) =>
+          ["pemasukan", "pemasukan_tetap"].includes(r.tipe),
+        );
         const laporan = `<div class="daily-card"><div class="card-h">Rapor bulan ini</div>
-          <div style="display:flex;flex-wrap:wrap">${box("Pengeluaran", fmt(out), "var(--coral)")}${box("Pemasukan", fmt(inn), "var(--mint-700)")}${box("Rata-rata / hari", fmt(avg))}${box("Estimasi akhir bulan", fmt(est))}</div>
+          <div style="display:flex;flex-wrap:wrap">${box("Pengeluaran", fmt(out), "var(--coral)", "bxOut")}${box("Pemasukan", fmt(inn), "var(--mint-700)", "bxIn")}${box("Rata-rata / hari", fmt(avg))}${box("Estimasi akhir bulan", fmt(est))}</div>
+          <div class="bx-panel" id="bxOut">${bxRows(keluar)}</div><div class="bx-panel" id="bxIn">${bxRows(masuk)}</div>
           <div class="note-x">Hari tertinggi bulan ini: <b>${t1 < 0 ? "-" : NAMA[t1] + " " + fmt(w[t1])}</b><br>Bulan lalu: <b>${t0 < 0 ? "-" : NAMA[t0] + " " + fmt(pw[t0])}</b></div></div>`;
         const hari = `<div class="daily-card"><div class="eyebrow-x">Hari apa paling tinggi?</div>
-          <div style="display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px">${w.map((v, i) => `<div style="flex:1;text-align:center;font-size:.66rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><span>${v ? ringkas(v) : 0}</span><i style="display:block;margin:3px 0;min-height:4px;border-radius:5px 5px 0 0;background:${v ? "var(--mint-700)" : "var(--line)"};height:${(v / wMax) * 100}%"></i>${NAMA[i]}</div>`).join("")}</div></div>`;
+          <div style="display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px">${w.map((v, i) => `<button class="bx bx-col" aria-expanded="false" onclick="bx(this,'bxH${i}')"><span>${v ? ringkas(v) : 0}</span><i style="display:block;margin:3px 0;min-height:4px;border-radius:5px 5px 0 0;background:${v ? "var(--mint-700)" : "var(--line)"};height:${(v / wMax) * 100}%"></i>${NAMA[i]}</button>`).join("")}</div>${NAMA.map((n, i) => `<div class="bx-panel" id="bxH${i}"><div class="bx-head"><span>${n}</span><b>${fmt(w[i])}</b></div>${bxRows(keluar.filter((r) => (new Date(r.tanggal + "T00:00:00").getDay() + 6) % 7 === i))}</div>`).join("")}</div>`;
         const ks = Object.keys(BUDGET_GROUPS).filter(
           (g) => !["t", "c", "e"].includes(g) && kantongVisible(g),
         );
@@ -7315,7 +7433,7 @@
                     const bg = BUDGET_GROUPS[x.g];
                     const p = x.t ? Math.min((x.u / x.t) * 100, 100) : 0;
                     const over = x.t && x.u > x.t;
-                    return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><span>${bg.icon} ${bg.label}</span><b>${fmt(x.u)}${x.t ? " / " + ringkas(x.t) : ""}</b></div><div style="height:6px;border-radius:9px;background:var(--line);margin-top:7px"><i style="display:block;height:100%;width:${x.t ? p : out ? (x.u / out) * 100 : 0}%;background:${over ? "var(--coral)" : "var(--mint-700)"};border-radius:9px"></i></div></div>`;
+                    return `<button class="bx bx-row" aria-expanded="false" onclick="bx(this,'bxB${x.g}')"><div style="display:flex;justify-content:space-between;gap:8px"><span>${bg.icon} ${bg.label}</span><b>${fmt(x.u)}${x.t ? " / " + ringkas(x.t) : ""}</b></div><div style="height:6px;border-radius:9px;background:var(--line);margin-top:7px"><i style="display:block;height:100%;width:${x.t ? p : out ? (x.u / out) * 100 : 0}%;background:${over ? "var(--coral)" : "var(--mint-700)"};border-radius:9px"></i></div></button><div class="bx-panel" id="bxB${x.g}">${x.t ? `<div class="bx-head"><span>${over ? "Lebih" : "Sisa"}</span><b style="color:${over ? "var(--coral)" : "var(--mint-700)"}">${fmt(Math.abs(x.t - x.u))}</b></div>` : ""}${bxRows(keluar.filter((r) => !r.dariCelengan && groupOfExpense(r) === x.g))}</div>`;
                   })
                   .join("")
               : '<div class="note-x">Belum ada kantong atau pengeluaran bulan ini.</div>'
@@ -7341,7 +7459,8 @@
           `<button onclick="setArus(${v})" style="flex:1;padding:11px;border:0;border-radius:12px;cursor:pointer;background:${arusRange === v ? "var(--mint-700)" : "transparent"};color:${arusRange === v ? "#fff" : "var(--ink)"}">${l}</button>`;
         const arus = `<div class="daily-card"><div class="card-h">Arus kas</div><div class="note-x" style="margin:0 0 10px">${arusRange === 1 ? "Bulan ini" : arusRange + " bulan terakhir"}</div>
           <div style="display:flex;gap:4px;background:var(--mint-100);border-radius:14px;padding:4px;margin-bottom:14px">${tab(1, "Bulan ini")}${tab(6, "6 bulan")}${tab(12, "12 bulan")}</div>
-          <div style="display:flex;align-items:flex-end;gap:${n > 6 ? 3 : 10}px;height:130px">${ser.map((s) => `<div style="flex:1;text-align:center;font-size:.6rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="display:flex;align-items:flex-end;gap:2px;height:100%"><i style="flex:1;background:var(--mint-700);min-height:3px;height:${(s.i / mx) * 100}%;border-radius:4px 4px 0 0"></i><i style="flex:1;background:var(--coral);min-height:3px;height:${(s.o / mx) * 100}%;border-radius:4px 4px 0 0"></i></div>${monthLbl(s.ym).slice(0, 3)}</div>`).join("")}</div>
+          <div style="display:flex;align-items:flex-end;gap:${n > 6 ? 3 : 10}px;height:130px">${ser.map((s, k) => `<button class="bx bx-col" aria-expanded="false" onclick="bx(this,'bxA${k}')"><div style="display:flex;align-items:flex-end;gap:2px;height:100%;width:100%"><i style="flex:1;background:var(--mint-700);min-height:3px;height:${(s.i / mx) * 100}%;border-radius:4px 4px 0 0"></i><i style="flex:1;background:var(--coral);min-height:3px;height:${(s.o / mx) * 100}%;border-radius:4px 4px 0 0"></i></div>${monthLbl(s.ym).slice(0, 3)}</button>`).join("")}</div>
+          ${ser.map((s, k) => `<div class="bx-panel" id="bxA${k}"><div class="bx-head"><span>${monthLbl(s.ym)}</span></div><div class="bx-line"><span>Pemasukan</span><b style="color:var(--mint-700)">${fmt(s.i)}</b></div><div class="bx-line"><span>Pengeluaran</span><b style="color:var(--coral)">${fmt(s.o)}</b></div><div class="bx-line"><span>Selisih</span><b>${s.i < s.o ? "-" : ""}${fmt(Math.abs(s.i - s.o))}</b></div></div>`).join("")}
           <div class="note-x" style="margin-top:10px"><span style="color:var(--mint-700)">■</span> Pemasukan &nbsp; <span style="color:var(--coral)">■</span> Pengeluaran</div></div>`;
         return laporan + hari + berjalan + arus;
       }
